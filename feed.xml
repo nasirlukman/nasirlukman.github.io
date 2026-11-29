@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://nasirlukman.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://nasirlukman.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-11-29T17:44:16+00:00</updated><id>https://nasirlukman.github.io/feed.xml</id><title type="html">Earth.etc</title><subtitle>Remote sensing and geospatial data science blog by Muhamad Nasir Lukman: hyperspectral imaging, radar, and machine learning for mining, forest, and environmental monitoring.
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://nasirlukman.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://nasirlukman.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-11-29T18:32:58+00:00</updated><id>https://nasirlukman.github.io/feed.xml</id><title type="html">Earth.etc</title><subtitle>Remote sensing and geospatial data science blog by Muhamad Nasir Lukman: hyperspectral imaging, radar, and machine learning for mining, forest, and environmental monitoring.
 </subtitle><entry><title type="html">Estimating Whoosh Train Speed from a Single Sentinel-2 Image</title><link href="https://nasirlukman.github.io/blog/2026/whoosh-train-speed/" rel="alternate" type="text/html" title="Estimating Whoosh Train Speed from a Single Sentinel-2 Image" /><published>2026-11-28T20:00:00+00:00</published><updated>2026-11-28T20:00:00+00:00</updated><id>https://nasirlukman.github.io/blog/2026/whoosh-train-speed</id><content type="html" xml:base="https://nasirlukman.github.io/blog/2026/whoosh-train-speed/"><![CDATA[<p>A few weeks ago I stumbled upon a LinkedIn post that tried to capture the motion of a spinning wind turbine from a single Sentinel-2 image. The trick is that Sentinel-2 does not record all of its bands at exactly the same moment, so anything that moves ends up in a slightly different place in each band. That got me curious to find out what else moves fast enough, and is big enough, for its movement to show up in a single Sentinel-2 image. In this post I try it on Indonesia’s Whoosh high-speed train, the train I often take to visit my hometown in Bandung.</p>
 
 <h2 id="sentinel-2-does-not-take-all-its-bands-at-once">Sentinel-2 Does Not Take All Its Bands at Once</h2>
@@ -311,7 +311,175 @@
 
 <h2 id="closing-thoughts">Closing Thoughts</h2>
 
-<p>It is quite satisfying that a one-second quirk of the sensor is enough to clock a 300 km/h train to within a few km/h, all from free data. Whoosh is just one example, though. Anything that is big enough, bright enough and fast enough should leave the same colorful trail. What other movement do you think we could detect and measure this way?</p>]]></content><author><name></name></author><category term="Other" /><category term="OSINT" /><category term="sentinel-2" /><category term="motion-detection" /><category term="high-speed-rail" /><category term="change-detection" /><category term="time-series" /><category term="indonesia" /><summary type="html"><![CDATA[Using the tiny time delay between Sentinel-2 bands to spot Indonesia's Whoosh high-speed train and measure its speed from a single image.]]></summary></entry><entry><title type="html">Watching an Open-Pit Mine From Space: Growth, Active Fronts, and Ground Movement</title><link href="https://nasirlukman.github.io/blog/2026/mine-monitoring/" rel="alternate" type="text/html" title="Watching an Open-Pit Mine From Space: Growth, Active Fronts, and Ground Movement" /><published>2026-11-20T20:36:10+00:00</published><updated>2026-11-20T20:36:10+00:00</updated><id>https://nasirlukman.github.io/blog/2026/mine-monitoring</id><content type="html" xml:base="https://nasirlukman.github.io/blog/2026/mine-monitoring/"><![CDATA[<p>For the past few weeks, I’ve been building a monitoring system for an open-pit mine in Indonesia. Mapping a mine from space is not new; I have written about it <a href="https://nasirlukman.github.io/blog/2025/illegal-mining/">before</a>. Most mine maps, though, answer only one question: <em>how big is the mine?</em> Once you start talking to the people who actually run (or oversee) a mine, the questions become more specific. What changed this month? Where are they actually digging right now? And is the ground they are <em>not</em> touching staying put?</p>
+<p>It is quite satisfying that a one-second quirk of the sensor is enough to clock a 300 km/h train to within a few km/h, all from free data. Whoosh is just one example, though. Anything that is big enough, bright enough and fast enough should leave the same colorful trail. What other movement do you think we could detect and measure this way?</p>]]></content><author><name></name></author><category term="Other" /><category term="OSINT" /><category term="sentinel-2" /><category term="motion-detection" /><category term="high-speed-rail" /><category term="change-detection" /><category term="time-series" /><category term="indonesia" /><summary type="html"><![CDATA[Using the tiny time delay between Sentinel-2 bands to spot Indonesia's Whoosh high-speed train and measure its speed from a single image.]]></summary></entry><entry><title type="html">Same Peat, Same Fires</title><link href="https://nasirlukman.github.io/blog/2026/peat-repeated-fire/" rel="alternate" type="text/html" title="Same Peat, Same Fires" /><published>2026-11-23T20:00:00+00:00</published><updated>2026-11-23T20:00:00+00:00</updated><id>https://nasirlukman.github.io/blog/2026/peat-repeated-fire</id><content type="html" xml:base="https://nasirlukman.github.io/blog/2026/peat-repeated-fire/"><![CDATA[<p>The 2015 fire season, during a strong El Niño, was one of the worst Indonesia has seen. Between June and October, about <a href="https://openknowledge.worldbank.org/entities/publication/391e19f4-18f7-56c2-8c28-bb89cc9e7d6f">2.6 million hectares burned</a>, much of it on peat. Eleven years later, fire is back in the news as <a href="https://en.antaranews.com/news/424756/indonesia-detects-5019-wildfire-hotspots-amid-el-nio-threat">another El Niño</a> brings a long dry season, which made me wonder: does fire keep coming back to the same places? In this post I follow every fire on Indonesian peat from 2015 to 2026 and check how much of it fell on peat that had already burned before.</p>
+
+<h2 id="data-and-method">Data and Method</h2>
+
+<p>I used active fire detections from the VIIRS sensor on the Suomi NPP satellite, from <a href="https://firms.modaps.eosdis.nasa.gov/">NASA FIRMS</a> (375 m, 2015 to early November 2026), dropping low-confidence detections. I put the fire points on a ~550 m grid, together with a simplified peat map compiled from multiple sources.</p>
+
+<p>2015 is simply the start of the record used in this analysis. From there, the fire history builds up year by year. For each year from 2016 onwards, every peat cell is in one of two groups: <strong>previously burned</strong>, if it had a fire in any earlier year since 2015, or <strong>not burned since 2015</strong>. Then I check which of the two groups burns that year. Figure 1 shows this for one example year, 2019, on a landscape in Jambi.</p>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_20_method-480.webp 480w,/assets/img/post_20_method-800.webp 800w,/assets/img/post_20_method-1400.webp 1400w," sizes="95vw" type="image/webp" />
+      
+    
+    <img src="/assets/img/post_20_method.webp" class="img-fluid rounded" width="100%" height="auto" alt="Four map panels of the same peat landscape in Jambi, Sumatra. Panel 1: the peat map in beige. Panel 2: dense clusters of small dark dots, one for each 2019 VIIRS fire detection. Panel 3: amber cells showing peat that burned in 2015 to 2018. Panel 4: the 2019 fire, with large dark red areas where it fell on previously burned peat and blue areas where it burned peat for the first time since 2015." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 1. How the analysis works, with 2019 as the example year. The 2019 fire (2) is compared with the fire history up to 2018 (3): fire on previously burned peat is a re-burn (red), fire elsewhere is a first burn (blue) (4).
+</div>
+
+<h2 id="re-burn-rates">Re-burn Rates</h2>
+
+<p>The short answer is yes: fire keeps coming back to peat that has burned before. Three results show it (Figure 2):</p>
+
+<ul>
+  <li><strong>Burned peat is about six times more likely to burn in any given year.</strong> On average, 8.4% of previously burned peat burned again each year, against 1.4% of peat that had not burned since 2015.</li>
+  <li><strong>Each fire makes the next one more likely.</strong> Peat with one earlier fire was 5 times more likely to burn than peat with none. With two earlier fires it was 10 times, and with four or more, 18 times.</li>
+  <li><strong>The higher risk does not fade.</strong> Whether the last fire was one year or six or more years ago, burned peat stayed 5–8 times more likely to burn than peat not burned since 2015.</li>
+</ul>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_20_main_points-480.webp 480w,/assets/img/post_20_main_points-800.webp 800w,/assets/img/post_20_main_points-1400.webp 1400w," sizes="95vw" type="image/webp" />
+      
+    
+    <img src="/assets/img/post_20_main_points.webp" class="img-fluid rounded" width="100%" height="auto" alt="Three charts. Left: two bars; on average 8.4 percent of previously burned peat burned each year, against 1.4 percent of peat not burned since 2015. Middle: bars of relative risk by number of earlier fire years; 5 times for one, 10 times for two, 13 times for three and 18 times for four or more. Right: a flat line of relative risk by years since the last fire, between 5 and 8 times for one to six or more years." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 2. Left: average share of peat burning each year, 2016–2026. Middle and right: how many times more likely peat is to burn than peat not burned since 2015, by number of earlier fires and by years since the last fire. Both are adjusted for year: each year is compared only within itself, so dry and wet years are not mixed.
+</div>
+
+<h2 id="fire-over-time">Fire Over Time</h2>
+
+<p>Figure 3 (bottom) compares two numbers for each year: how much of the peat had already burned before (grey), and how much of that year’s fire fell on that already-burned peat (red). If fire ignored history, the two lines would be close. They are not. In 2026, only 25% of the peat had burned before, but 74% of this year’s fire fell on it. The gap has also grown over time: in 2016 the two numbers were close (17% and 24%), but since 2021 the fire share has stayed at 74–83%.</p>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_20_timeline-480.webp 480w,/assets/img/post_20_timeline-800.webp 800w,/assets/img/post_20_timeline-1400.webp 1400w," sizes="95vw" type="image/webp" />
+      
+    
+    <img src="/assets/img/post_20_timeline.webp" class="img-fluid rounded" width="100%" height="auto" alt="Two stacked charts by year from 2015 to 2026. Top: VIIRS fire detections on peat; 2015 is a tall amber bar at 274 thousand, then small bars except 2019 at 136 thousand, 2023 at 33 thousand and 2026 at 160 thousand, each split into dark red for fire on previously burned peat and blue for fire on peat not burned since 2015. From 2021 onwards most of each bar is red. Bottom: the share of fire on previously burned peat rises from 24 percent in 2016 to around 75 to 83 percent from 2021 onwards, while the share of peat area previously burned rises only from 17 to 25 percent." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 3. Top: fire detections on peat per year, by fire history. Bottom: the share of each year's fire that fell on previously burned peat (red), compared with the share of peat area that had burned before (grey). 2026 runs to early November.
+</div>
+
+<p>With this year’s El Niño, 2026 was also the biggest fire year on peat since 2015: about 160,000 detections, more than in the El Niño year of 2019 (136,000) but still well below 2015 (274,000).</p>
+
+<h2 id="regional-patterns">Regional Patterns</h2>
+
+<p>Repeat burning is concentrated in a few landscapes (Figure 4), mainly the coastal peat of Jambi and South Sumatra, parts of West Kalimantan, and southern Central Kalimantan. In Kalimantan, more than half of all peat that burned did so in two or more different years. Over the whole period, 29% of the peat analysed burned at least once, and 13% burned in two or more years.</p>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_20_burn_frequency-480.webp 480w,/assets/img/post_20_burn_frequency-800.webp 800w,/assets/img/post_20_burn_frequency-1400.webp 1400w," sizes="95vw" type="image/webp" />
+      
+    
+    <img src="/assets/img/post_20_burn_frequency.webp" class="img-fluid rounded" width="100%" height="auto" alt="Three maps of peat in Sumatra, Kalimantan and Papua, colored by the number of years with fire from 2015 to 2026, from beige for no fire through light orange for one year to dark red for five or more years. The darkest areas are in south-eastern Sumatra, western Kalimantan and along the southern coast of Central Kalimantan. Labels: 36 percent of burned peat burned in two or more years in Sumatra, 53 percent in Kalimantan and 31 percent in Papua." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 4. Number of years with fire on each peat cell, 2015–2026.
+</div>
+
+<h2 id="why-fire-returns-to-the-same-places">Why Fire Returns to the Same Places</h2>
+
+<p>Healthy peat swamps are wet and rarely burn. Several things change once they are drained and burned, and most of them do not go away after the fire.</p>
+
+<ul>
+  <li><strong>Drained peat stays dry.</strong> Canals lower the water table, and dry peat burns easily. <a href="https://eprints.whiterose.ac.uk/id/eprint/225066/">Salmayenti et al. (2025)</a> found up to 13 times more fire hotspots per km² on drained peat than on peat without canals. The canals are still there after a fire, so the peat stays dry.</li>
+  <li><strong>Fire replaces forest with ferns and shrubs.</strong> In southern Central Kalimantan, <a href="https://doi.org/10.1071/WF10029">Hoscilo et al. (2011)</a> found that fires became larger and more frequent after drainage, and that most burned peat swamp forest turned into ferns and shrubs rather than growing back into forest. This vegetation dries out quickly and burns easily, so each fire makes the next one more likely.</li>
+  <li><strong>People keep lighting fires there.</strong> Almost all peat fires are started by people, often to clear land. Open, degraded land along canals is easy to reach and cheap to clear with fire.</li>
+</ul>
+
+<p>Together, these make a loop: fire degrades the peat, and degraded peat burns again. This fits the pattern above, where each extra fire raises the risk further and the risk does not fade with time. Breaking the loop takes more than putting out fires. On the Merang peat dome in South Sumatra, <a href="https://jukuri.luke.fi/handle/11111/8888">woody vegetation only recovered once the peat was rewetted</a>, not with fire suppression alone. A modelling study for Central Kalimantan estimated that turning degraded shrubland back into swamp forest could cut fire occurrence by <a href="https://doi.org/10.1038/s43247-022-00534-2">about 40%</a>.</p>
+
+<h2 id="sensitivity-checks-and-limitations">Sensitivity Checks and Limitations</h2>
+
+<p>A fair objection is that burned peat might just sit in fire-prone landscapes, so of course it burns more. To check, I compared previously burned peat only with nearby peat (1–5 km away) that had not burned since 2015. The burned peat was still about eight times more likely to burn. The result also holds when I allow for errors in fire location, and in Sumatra and Kalimantan separately.</p>
+
+<p>A few caveats. Fire detections are not burned area, and smoldering peat fires under thick haze are often missed. Some repeat detections in plantations may be deliberate land-clearing burns. “Not burned since 2015” peat may have burned before 2015, which would make the real difference larger, not smaller. And the peat map stops at about 2.5°N, so Aceh, North Sumatra and North Kalimantan are not included.</p>
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>Once peat burns, it stays at risk, and every new fire raises that risk further. In 2026, three quarters of Indonesia’s peat fire fell on the quarter of peat that had burned before. This makes the priorities clear. Peat that has burned, especially more than once, is where rewetting and revegetation will prevent the most future fire, and it can be mapped today with free data. And the peat that has never burned must be kept that way, because protecting it before its first fire is the most effective fire prevention there is. It is a simple pattern, but one worth taking seriously in fire and restoration planning.</p>]]></content><author><name></name></author><category term="Environment" /><category term="peatland" /><category term="fire" /><category term="hotspots" /><category term="viirs" /><category term="firms" /><category term="conservation" /><category term="restoration" /><category term="indonesia" /><summary type="html"><![CDATA[Eleven years of VIIRS fire data show that Indonesian peat that has burned before is about six times more likely to burn again, and each fire adds to the risk.]]></summary></entry><entry><title type="html">Watching an Open-Pit Mine From Space: Growth, Active Fronts, and Ground Movement</title><link href="https://nasirlukman.github.io/blog/2026/mine-monitoring/" rel="alternate" type="text/html" title="Watching an Open-Pit Mine From Space: Growth, Active Fronts, and Ground Movement" /><published>2026-11-20T20:36:10+00:00</published><updated>2026-11-20T20:36:10+00:00</updated><id>https://nasirlukman.github.io/blog/2026/mine-monitoring</id><content type="html" xml:base="https://nasirlukman.github.io/blog/2026/mine-monitoring/"><![CDATA[<p>For the past few weeks, I’ve been building a monitoring system for an open-pit mine in Indonesia. Mapping a mine from space is not new; I have written about it <a href="https://nasirlukman.github.io/blog/2025/illegal-mining/">before</a>. Most mine maps, though, answer only one question: <em>how big is the mine?</em> Once you start talking to the people who actually run (or oversee) a mine, the questions become more specific. What changed this month? Where are they actually digging right now? And is the ground they are <em>not</em> touching staying put?</p>
 
 <p>So instead of a single map, I ended up with four layers, each answering one of those questions. All of them are built from free satellite data: Landsat and Sentinel-2 (as <a href="https://hls.gsfc.nasa.gov/">HLS</a>), Sentinel-1 radar, ALOS PALSAR-2 ScanSAR, and interferometric products from <a href="https://hyp3-docs.asf.alaska.edu/">ASF HyP3</a>. This post walks through them one by one.</p>
 
@@ -2400,298 +2568,4 @@ The idea is simple: draw a polygon anywhere in the country, choose a year, and t
 
 <p>As these foundation models continue to improve, incorporating more sensors, longer time series, and richer data sources, they will likely reshape how remote sensing workflows are built. Much of the traditional effort spent on feature engineering and data preprocessing may gradually shift toward model adaptation, evaluation, and domain-specific interpretation.</p>
 
-<p>For the remote sensing community, this represents a significant change. Capabilities that once required large teams, specialized infrastructure, and extensive engineering may soon become accessible to smaller research groups, startups, and individual scientists.</p>]]></content><author><name></name></author><category term="Environment" /><category term="foundation-models" /><category term="land-cover" /><category term="machine-learning" /><category term="google-earth-engine" /><category term="indonesia" /><summary type="html"><![CDATA[Evaluating Google Satellite Embeddings (AlphaEarth) for large-scale land cover classification in Indonesia, and what foundation models mean for remote sensing.]]></summary></entry><entry><title type="html">From Arrays to Graphs: Different Ways to Represent Image Data in Remote Sensing</title><link href="https://nasirlukman.github.io/blog/2025/image-data-representation/" rel="alternate" type="text/html" title="From Arrays to Graphs: Different Ways to Represent Image Data in Remote Sensing" /><published>2025-07-12T23:36:10+00:00</published><updated>2025-07-12T23:36:10+00:00</updated><id>https://nasirlukman.github.io/blog/2025/image-data-representation</id><content type="html" xml:base="https://nasirlukman.github.io/blog/2025/image-data-representation/"><![CDATA[<h1 id="introduction">Introduction</h1>
-
-<p>In the geospatial and remote sensing world, image files are typically referred to as raster files. These files store images in pixels, where each pixel is located at a specific row and column position and stores a single value representing intensity or reflectance. This structure resembles a 2D matrix or array. If each pixel is associated with multiple values (like in multispectral or hyperspectral data), they are stored across different bands, which are essentially multiple aligned layers, each representing one variable.</p>
-
-<p>These raster files are always accompanied by metadata, which includes the coordinate system, pixel resolution, and the coordinates of a reference point in the image (typically the top-left corner). With this information, we can geolocate each pixel. Raster data is typically stored in .tif files, and when geospatial metadata is included, the file is referred to as a GeoTIFF. This format is widely supported and convenient for storing remote sensing data.</p>
-
-<p>More modern formats like <a href="https://cogeo.org/">Cloud Optimized GeoTIFFs (COGs)</a> allow for efficient workflows in cloud-based environments, which is crucial considering the rapidly increasing volume of satellite imagery. Still, at their core, these files follow the same basic structure: an array of pixel values.</p>
-
-<p>As users of the data, we have the freedom to represent and structure it in different ways, depending on the needs of our analysis. Alternative representations can open up new ways of thinking about image analysis and allow us to apply analytical methods that may not work well with standard raster formats. In this post, we’ll discuss different ways to think about and structure our image data, and how these representations support different types of analysis.</p>
-
-<p>For this example, we’ll use a small image patch with three bands to simplify the visualizations. We downsample this small patch of forest and grassland into a 5×5 pixel image, so the total shape is 5×5×3.</p>
-
-<div class="row mt-3">
-    <div class="col-sm mt-3 mt-md-0">
-        
-
-
-
-<figure>
-  <picture>
-    <!--
-      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
-      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
-    -->
-    
-      
-        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
-        <source class="responsive-img-srcset" srcset="/assets/img/post_13_resample-480.webp 480w,/assets/img/post_13_resample-800.webp 800w,/assets/img/post_13_resample-1400.webp 1400w," sizes="95vw" type="image/webp" />
-      
-    
-    <img src="/assets/img/post_13_resample.webp" class="img-fluid rounded" width="100%" height="auto" alt="Satellite imagery from Planet showing a patch of forest and grassland, downsampled to 5x5 pixels for simplicity in the data representation example." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
-  </picture>
-
-  
-</figure>
-
-    </div>
-</div>
-<div class="caption">
-    Figure 1. The example image. For simplicity, we resample this image to 5 by 5 pixels and only use the RGB bands, resulting in an array with a shape of 5x5x3. 
-</div>
-
-<h1 id="1-data-cube">1. Data Cube</h1>
-<p>The most natural way to represent multiband image data is probably as an array. Our previous image can be visualized as a 5×5×1 array like this:</p>
-
-<div class="row mt-3">
-    <div class="col-sm mt-3 mt-md-0">
-        
-
-
-
-<figure>
-  <picture>
-    <!--
-      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
-      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
-    -->
-    
-      
-        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
-        <source class="responsive-img-srcset" srcset="/assets/img/post_13_composite-480.webp 480w,/assets/img/post_13_composite-800.webp 800w,/assets/img/post_13_composite-1400.webp 1400w," sizes="95vw" type="image/webp" />
-      
-    
-    <img src="/assets/img/post_13_composite.webp" class="img-fluid rounded" width="100%" height="auto" alt="RGB composite image visualized as 5x5x1 voxels." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
-  </picture>
-
-  
-</figure>
-
-    </div>
-</div>
-<div class="caption">
-    Figure 2. The same image visualized as 5x5x1 voxels, where the three RGB bands are reduced into one color composite band.
-</div>
-
-<p>In this case, the displayed pixel values, which are shown as colors, are not the original data but a composite of the RGB bands. Behind the scenes, the raw data is a stack of three 5×5 grids, where each layer represents the intensity of red, green, and blue light respectively. Since human eyes perceive light in these wavelengths, we see a combination of them as color. This RGB composite is helpful for visualization, as it compresses information in a way we can easily interpret. However, this compression also leads to some information loss. That’s why, for image analysis, we usually work with the raw, uncompressed form.</p>
-
-<p>In raw form, the image is a 5×5×3 array. For the computer, this is just a structured sequence of numbers. But it helps us to imagine it as a cube, where the horizontal plane represents the x and y coordinates, and the vertical axis represents the intensity in each spectral band (in this case, red, green, and blue).</p>
-
-<div class="row mt-3">
-    <div class="col-sm mt-3 mt-md-0">
-        
-
-
-
-<figure>
-  <picture>
-    <!--
-      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
-      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
-    -->
-    
-      
-        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
-        <source class="responsive-img-srcset" srcset="/assets/img/post_13_datacube-480.webp 480w,/assets/img/post_13_datacube-800.webp 800w,/assets/img/post_13_datacube-1400.webp 1400w," sizes="95vw" type="image/webp" />
-      
-    
-    <img src="/assets/img/post_13_datacube.webp" class="img-fluid rounded" width="100%" height="auto" alt="5x5x3 voxel representation of the raw image array, often referred to as a data cube. Each band, representing the intensity of red, green, and blue light respectively, is stacked together." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
-  </picture>
-
-  
-</figure>
-
-    </div>
-</div>
-<div class="caption">
-    Figure 3. The same image visualized as 5x5x3 voxels of the raw data. This is often referred to as a data cube.
-</div>
-
-<p>This 3D structure is often referred to as a tensor. Representing data in this way is useful if we want to apply linear algebra or use models that rely on spatial and spectral structure. For example, in deep learning, <a href="https://en.wikipedia.org/wiki/Convolutional_neural_network">convolutional neural networks (CNNs)</a> apply a series of convolution operations (visualized as yellow-lined voxels in Figure 4) to extract spatial and spectral features from the image. These filters slide over the image with the goal of capturing shapes, textures, and color combinations that define particular classes or objects.</p>
-
-<p>This approach is very powerful and currently forms the state of the art in image analysis. However, it comes with limitations, especially the need for large labeled datasets and substantial computational power.</p>
-
-<div class="row mt-3">
-    <div class="col-sm mt-3 mt-md-0">
-        
-
-
-
-<figure>
-  <picture>
-    <!--
-      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
-      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
-    -->
-    
-      
-    
-    <img src="/assets/img/post_13_convolution_anim.webp" class="img-fluid rounded" width="100%" height="auto" alt="Simplified animation of how a convolutional layer in a CNN works." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
-  </picture>
-
-  
-</figure>
-
-    </div>
-</div>
-<div class="caption">
-    Figure 4. Animated example of how a convolutional layer moves through the image to capture complex spatial and spectral patterns.
-</div>
-
-<h1 id="2-spatially-flattened-matrix">2. Spatially Flattened Matrix</h1>
-
-<p>Some machine learning algorithms like <a href="https://scikit-learn.org/stable/modules/svm.html">SVM</a>, <a href="https://scikit-learn.org/stable/modules/ensemble.html#forest">Random Forest</a>, and <a href="https://xgboost.readthedocs.io/en/stable/tutorials/model.html">XGBoost</a> do not take spatial patterns into account. They treat each pixel independently and classify them based only on their spectral signatures.</p>
-
-<p>If we’re using such methods, or any approach that works on a pixel-by-pixel basis, then maintaining the spatial relationship between pixels is unnecessary. Instead, we can restructure the image as a 2D array, where each column represents an individual pixel, and each row represents a spectral band.</p>
-
-<p>The computer will interpret this as just another structured collection of numbers, though with a simpler 2D format.</p>
-
-<div class="row mt-3">
-    <div class="col-sm mt-3 mt-md-0">
-        
-
-
-
-<figure>
-  <picture>
-    <!--
-      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
-      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
-    -->
-    
-    <img src="/assets/img/post_13_pixelwise_classification_anim.gif" class="img-fluid rounded" width="100%" height="auto" alt="Simplified animation of how a typical pixel-by-pixel classifier such as Random Forest, SVM, or XGBoost moves from one pixel to the next, treating each pixel as an individual vector in feature space." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
-  </picture>
-
-  
-</figure>
-
-    </div>
-</div>
-<div class="caption">
-    Figure 5. Animated example of how a typical machine learning classifier moves from one pixel to another in the spatially flattened matrix, treating each pixel as a vector.
-</div>
-
-<p>This representation allows the classifier to treat each column as a feature vector, and move from one pixel to another without worrying about their positions. It’s efficient and works well when spatial context isn’t critical.</p>
-
-<h1 id="3-collection-of-vectors-in-feature-space">3. Collection of Vectors in Feature Space</h1>
-
-<p>In the previous example, we already treated each pixel as a vector, but we still thought of it mainly as numerical data. In this section, we look at how visualizing each pixel as a geometric object can be useful.</p>
-
-<p>Using the same image, we now represent each pixel as a vector from the origin in RGB space.</p>
-
-<div class="row mt-3">
-    <div class="col-sm mt-3 mt-md-0">
-        
-
-
-
-<figure>
-  <picture>
-    <!--
-      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
-      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
-    -->
-    
-      
-        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
-        <source class="responsive-img-srcset" srcset="/assets/img/post_13_vectors-480.webp 480w,/assets/img/post_13_vectors-800.webp 800w,/assets/img/post_13_vectors-1400.webp 1400w," sizes="95vw" type="image/webp" />
-      
-    
-    <img src="/assets/img/post_13_vectors.webp" class="img-fluid rounded" width="100%" height="auto" alt="Image pixels represented as vectors in feature space. This representation is useful for geometric analysis of the data, which is the basis of the Spectral Angle Mapper (SAM), K-means clustering, and Principal Component Analysis (PCA)." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
-  </picture>
-
-  
-</figure>
-
-    </div>
-</div>
-<div class="caption">
-    Figure 6. In this representation, each pixel is visualized as a vector from the origin (0,0,0) to its data coordinate in RGB feature space.
-</div>
-
-<p>This allows us to evaluate similarity between pixels based on the angle between vectors, also known as angular distance (I’ve discussed this in more detail <a href="https://nasirlukman.github.io/blog/2024/distance/">here</a>). Pixels with the same color but different brightness will have the same direction (0° angular distance), and only differ in magnitude. This is particularly useful in remote sensing, where terrain and illumination changes can cause variations in brightness. Using the <a href="https://step.esa.int/main/wp-content/help/versions/9.0.0/snap-toolboxes/org.esa.s2tbx.s2tbx.spectral.angle.mapper.ui/sam/SAMProcessor.html">Spectral Angle Mapper (SAM)</a> method, these brightness differences can be ignored.</p>
-
-<p>This geometric interpretation of pixel vectors is also useful for other analytical methods like <a href="https://en.wikipedia.org/wiki/K-means_clustering">K-means clustering</a> and <a href="https://pro.arcgis.com/en/pro-app/3.3/tool-reference/spatial-analyst/how-principal-components-works.htm">Principal Component Analysis (PCA)</a>, both of which are based on geometric analysis of pixels in feature space.</p>
-
-<h1 id="4-graphs">4. Graphs</h1>
-<p>Another way to represent an image is as a graph. A graph consists of nodes and edges. Each node represents a pixel and stores its spectral information. Edges represent connections between pixels, and each edge has a weight that reflects the similarity between the connected pixels.</p>
-
-<p>We have flexibility in how we define these graphs. In this example, I use the pixel’s spatial coordinates for node positions. Each node connects to its 8 neighbors (horizontal, vertical, and diagonal), and the edge weight is calculated based on both spatial distance and spectral similarity (i.e., pixels that are closer to each other and have similar colors/spectra have the lowest weight).</p>
-
-<div class="row mt-3">
-    <div class="col-sm mt-3 mt-md-0">
-        
-
-
-
-<figure>
-  <picture>
-    <!--
-      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
-      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
-    -->
-    
-      
-        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
-        <source class="responsive-img-srcset" srcset="/assets/img/post_13_spatial_graph-480.webp 480w,/assets/img/post_13_spatial_graph-800.webp 800w,/assets/img/post_13_spatial_graph-1400.webp 1400w," sizes="95vw" type="image/webp" />
-      
-    
-    <img src="/assets/img/post_13_spatial_graph.webp" class="img-fluid rounded" width="100%" height="auto" alt="Image represented as a graph in spatial space. Each node is located at the pixel's geographic coordinates and contains all of its spectral information, and each edge is weighted by spatial closeness and spectral similarity." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
-  </picture>
-
-  
-</figure>
-
-    </div>
-</div>
-<div class="caption">
-    Figure 7. Graph representation of the image in spatial space.
-</div>
-
-<p>Even with this simple setup, we can already capture the spatial and spectral structure of the image. For example, superpixel clustering can be done by cutting edges based on weight thresholds. More complex methods like graph-based deep learning also become possible with this structure.</p>
-
-<p>In remote sensing, Object-Based Image Analysis (OBIA) is often used for tasks like land cover classification. OBIA captures both spatial and spectral patterns and is widely used because it’s less demanding than deep learning but still effective. Typically, clustering algorithms like <a href="https://developers.google.com/earth-engine/apidocs/ee-algorithms-image-segmentation-snic">SNIC</a> are used first, followed by supervised classification methods like Random Forest or SVM applied to each cluster.</p>
-
-<p>I think OBIA could be more naturally implemented using a graph-based approach, where clustering and classification happen simultaneously in a unified framework. However, I haven’t explored this idea in depth myself.</p>
-
-<p>We can also define the graph purely in feature space, where nodes are pixels and edge weights are the Euclidean distance between spectral vectors. This structure makes it easy to apply unsupervised classification methods that group pixels based on spectral similarity, much like K-means.</p>
-
-<div class="row mt-3">
-    <div class="col-sm mt-3 mt-md-0">
-        
-
-
-
-<figure>
-  <picture>
-    <!--
-      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
-      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
-    -->
-    
-      
-        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
-        <source class="responsive-img-srcset" srcset="/assets/img/post_13_spectral_graph-480.webp 480w,/assets/img/post_13_spectral_graph-800.webp 800w,/assets/img/post_13_spectral_graph-1400.webp 1400w," sizes="95vw" type="image/webp" />
-      
-    
-    <img src="/assets/img/post_13_spectral_graph.webp" class="img-fluid rounded" width="100%" height="auto" alt="Image represented as a graph in feature space. Each node is located in feature space according to its feature values, and each edge is weighted by Euclidean distance." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
-  </picture>
-
-  
-</figure>
-
-    </div>
-</div>
-<div class="caption">
-    Figure 8. Graph representation of the image in feature space.
-</div>
-
-<h1 id="takeaways">Takeaways</h1>
-
-<p>The way we represent image data can influence how we think about and analyze it. Whether we treat the image as a cube, a flat table, a set of vectors, or a graph, each perspective opens different possibilities and supports different types of methods. In practice, we often move between these representations depending on the task. Some problems require spatial context, some don’t, and some benefit from looking at geometry in feature space.</p>
-
-<p>In this post, I simplified the image to just a few pixels and three bands so we can still visualize and reason about it in 3D space. In real-world remote sensing, however, we often work with millions of pixels and possibly hundreds of spectral bands, making direct visualization impossible. That’s why it’s helpful to build an intuitive understanding using simple 3D examples first. Once we grasp the core ideas in a space we can see, it becomes much easier to generalize those concepts mathematically to higher-dimensional data where we rely entirely on abstract reasoning and computation.</p>
-
-<p>Personally, I find that understanding the data representation used in each analytical method helps us think more clearly about how the method works, and also gives us the ability to adjust our analysis according to our needs. Instead of just following a fixed workflow, we can be more intentional in how we prepare and structure our data. This flexibility becomes especially important as we deal with more complex remote sensing problems, where no single representation fits all use cases.</p>]]></content><author><name></name></author><category term="Other" /><category term="machine-learning" /><category term="deep-learning" /><category term="object-based-classification" /><category term="image-analysis" /><summary type="html"><![CDATA[A practical overview of image data structures in remote sensing (data cubes, flattened matrices, feature-space vectors, and graphs) and what each enables.]]></summary></entry></feed>
+<p>For the remote sensing community, this represents a significant change. Capabilities that once required large teams, specialized infrastructure, and extensive engineering may soon become accessible to smaller research groups, startups, and individual scientists.</p>]]></content><author><name></name></author><category term="Environment" /><category term="foundation-models" /><category term="land-cover" /><category term="machine-learning" /><category term="google-earth-engine" /><category term="indonesia" /><summary type="html"><![CDATA[Evaluating Google Satellite Embeddings (AlphaEarth) for large-scale land cover classification in Indonesia, and what foundation models mean for remote sensing.]]></summary></entry></feed>
