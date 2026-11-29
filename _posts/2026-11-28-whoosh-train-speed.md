@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Catching the Bullet: Whoosh Train Speed from a Single Sentinel-2 Image"
-date: 2026-11-29 12:40:00
+date: 2026-11-28 12:40:00
 description: "Using the tiny time delay between Sentinel-2 bands to spot Indonesia's Whoosh high-speed train and measure its speed from a single image."
 tags: [sentinel-2, motion-detection, high-speed-rail, change-detection, time-series, indonesia]
 categories: ["Other", "OSINT"]
