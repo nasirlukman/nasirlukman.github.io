@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <!-- Metadata, OpenGraph and Schema.org -->
+
+  <!-- Website verification -->
+  
+    <meta name="google-site-verification" content="J8gUbUrDIfrV6xc8qbQht7JP22-dk7AGlCz8WwAUzYU">
+  
+  
+  <!--
+    Avoid warning on Google Chrome Error with Permissions-Policy header:
+    Origin trial controlled feature not enabled: 'interest-cohort'.
+    see https://stackoverflow.com/a/75119417
+  -->
+  <meta http-equiv="Permissions-Policy" content="interest-cohort=()">
+
+
+<!-- Standard metadata -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>
+  
+  
+    
+      Catching the Bullet: Whoosh Train Speed from a Single Sentinel-2 Image | Earth.etc
+    
+  
+</title>
+<meta name="author" content="Muhamad Nasir Lukman">
+
+
+
+
+
+
+
+
+<meta name="description" content="Using the tiny time delay between Sentinel-2 bands to spot Indonesia's Whoosh high-speed train and measure its speed from a single image.">
+
+  <meta name="keywords" content="remote sensing, gis, geospatial data science, machine learning, hyperspectral imaging, spectral geology, radar, insar, mining monitoring, deforestation, earth observation, satellite">
+
+
+
+
+
+
+  <!-- OpenGraph -->
+  <meta property="og:site_name" content="Earth.etc">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Catching the Bullet: Whoosh Train Speed from a Single Sentinel-2 Image">
+  <meta property="og:url" content="https://nasirlukman.github.io/blog/2026/whoosh-train-speed/">
+  <meta property="og:description" content="Using the tiny time delay between Sentinel-2 bands to spot Indonesia's Whoosh high-speed train and measure its speed from a single image.">
+  
+    <meta property="og:image" content="https://nasirlukman.github.io/assets/img/og/post_18_route.jpg">
+    <meta property="og:image:alt" content="Catching the Bullet: Whoosh Train Speed from a Single Sentinel-2 Image">
+  
+  <meta property="og:locale" content="en_US">
+  
+    <meta property="article:published_time" content="2026-11-28T12:40:00+00:00">
+    <meta property="article:modified_time" content="2026-11-28T12:40:00+00:00">
+    <meta property="article:author" content="Muhamad Nasir Lukman">
+    
+      <meta property="article:tag" content="sentinel-2">
+    
+      <meta property="article:tag" content="motion-detection">
+    
+      <meta property="article:tag" content="high-speed-rail">
+    
+      <meta property="article:tag" content="change-detection">
+    
+      <meta property="article:tag" content="time-series">
+    
+      <meta property="article:tag" content="indonesia">
+    
+  
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Catching the Bullet: Whoosh Train Speed from a Single Sentinel-2 Image">
+  <meta name="twitter:description" content="Using the tiny time delay between Sentinel-2 bands to spot Indonesia's Whoosh high-speed train and measure its speed from a single image.">
+  
+    <meta name="twitter:image" content="https://nasirlukman.github.io/assets/img/og/post_18_route.jpg">
+  
+  
+
+
+
+  <!-- Schema.org -->
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script type="application/ld+json">
+    
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Catching the Bullet: Whoosh Train Speed from a Single Sentinel-2 Image",
+      "description": "Using the tiny time delay between Sentinel-2 bands to spot Indonesia's Whoosh high-speed train and measure its speed from a single image.",
+      "url": "https://nasirlukman.github.io/blog/2026/whoosh-train-speed/",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://nasirlukman.github.io/blog/2026/whoosh-train-speed/" },
+      "datePublished": "2026-11-28T12:40:00+00:00",
+      "dateModified": "2026-11-28T12:40:00+00:00",
+      "inLanguage": "en",
+      "image": "https://nasirlukman.github.io/assets/img/og/post_18_route.jpg",
+      "keywords": "sentinel-2, motion-detection, high-speed-rail, change-detection, time-series, indonesia",
+      "author": 
+    {
+      "@type": "Person",
+      "name": "Muhamad Nasir Lukman",
+      "url": "https://nasirlukman.github.io/",
+      "jobTitle": "Geospatial Data Scientist & Remote Sensing Analyst",
+      "sameAs": ["https://github.com/nasirlukman","https://www.linkedin.com/in/nasirlukman"]
+    }
+  ,
+      "publisher": 
+    {
+      "@type": "Person",
+      "name": "Muhamad Nasir Lukman",
+      "url": "https://nasirlukman.github.io/",
+      "jobTitle": "Geospatial Data Scientist & Remote Sensing Analyst",
+      "sameAs": ["https://github.com/nasirlukman","https://www.linkedin.com/in/nasirlukman"]
+    }
+  
+    }
+    
+  </script>
+
+
+
+<!-- Preconnect to the CDNs used below -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Bootstrap & MDB styles -->
+<link rel="stylesheet" href="/assets/css/bootstrap.min.css?a4b3f509e79c54a512b890d73235ef04">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous">
+
+<!-- Fonts -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700&amp;display=swap">
+
+<!-- Code syntax highlighting -->
+<link rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?591dab5a4e56573bf4ef7fd332894c99">
+
+<!-- Favicon -->
+
+  <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%8C%8F&lt;/text&gt;&lt;/svg&gt;">
+
+
+<!-- Site styles -->
+<link rel="stylesheet" href="/assets/css/main.css?d41d8cd98f00b204e9800998ecf8427e">
+<link rel="canonical" href="https://nasirlukman.github.io/blog/2026/whoosh-train-speed/">
+<link type="application/atom+xml" rel="alternate" href="https://nasirlukman.github.io/feed.xml" title="Earth.etc">
+
+<!-- Interactive maps: add `map: true` to a page's front matter, then use ```geojson code blocks -->
+
+
+  </head>
+
+  <body class="fixed-top-nav ">
+    <header>
+  <!-- Nav Bar -->
+  <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation">
+    <div class="container">
+      
+        <a class="navbar-brand title font-weight-lighter" href="/">
+          Earth.etc
+        </a>
+      
+      <!-- Navbar Toggle -->
+      <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar top-bar"></span>
+        <span class="icon-bar middle-bar"></span>
+        <span class="icon-bar bottom-bar"></span>
+      </button>
+
+      <div class="collapse navbar-collapse text-right" id="navbarNav">
+        <ul class="navbar-nav ml-auto flex-nowrap">
+          
+
+          <!-- About -->
+          <li class="nav-item ">
+            <a class="nav-link" href="/">about
+              
+            </a>
+          </li>
+
+          <!-- Other pages -->
+          
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              
+                <li class="nav-item ">
+                  
+                  <a class="nav-link" href="/post/">post
+                    
+                  </a>
+                </li>
+              
+            
+          
+          
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+    <!-- Scrolling Progress Bar -->
+    <progress id="progress" value="0">
+      <div class="progress-container">
+        <span class="progress-bar"></span>
+      </div>
+    </progress>
+  
+</header>
+
+
+    <div class="container mt-5" role="main">
+      
+
+
+
+
+
+
+
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title">Catching the Bullet: Whoosh Train Speed from a Single Sentinel-2 Image</h1>
+    <p class="post-meta">
+      <time datetime="2026-11-28T12:40:00+00:00">November 28, 2026</time>
+      
+      
+    </p>
+    <p class="post-tags">
+      
+        <a href="/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>
+      
+      
+          ·  
+        
+          
+            <a href="/blog/tag/sentinel-2"> <i class="fa-solid fa-hashtag fa-sm"></i> sentinel-2</a>
+             
+          
+        
+          
+            <a href="/blog/tag/motion-detection"> <i class="fa-solid fa-hashtag fa-sm"></i> motion-detection</a>
+             
+          
+        
+          
+            <a href="/blog/tag/high-speed-rail"> <i class="fa-solid fa-hashtag fa-sm"></i> high-speed-rail</a>
+             
+          
+        
+          
+            <a href="/blog/tag/change-detection"> <i class="fa-solid fa-hashtag fa-sm"></i> change-detection</a>
+             
+          
+        
+          
+            <a href="/blog/tag/time-series"> <i class="fa-solid fa-hashtag fa-sm"></i> time-series</a>
+             
+          
+        
+          
+            <a href="/blog/tag/indonesia"> <i class="fa-solid fa-hashtag fa-sm"></i> indonesia</a>
+             
+          
+        
+      
+
+      
+          ·  
+        
+          
+            <a href="/blog/category/other">
+              <i class="fa-solid fa-tag fa-sm"></i> Other</a>
+             
+          
+        
+          
+            <a href="/blog/category/osint">
+              <i class="fa-solid fa-tag fa-sm"></i> OSINT</a>
+             
+          
+        
+      
+    </p>
+  </header>
+
+  <article class="post-content">
+    <div id="markdown-content">
+      <p>A few weeks ago I stumbled upon a LinkedIn post that tried to capture the motion of a spinning wind turbine from a single Sentinel-2 image. The trick is that Sentinel-2 does not record all of its bands at exactly the same moment, so anything that moves ends up in a slightly different place in each band. That got me curious: what else moves fast enough, and is big enough, to show up? In this post I try it on Indonesia’s Whoosh high-speed train, the train I often take to visit my hometown in Bandung.</p>
+
+<h2 id="sentinel-2-does-not-take-all-its-bands-at-once">Sentinel-2 Does Not Take All Its Bands at Once</h2>
+
+<p>Sentinel-2 is a <a href="https://sentinel.esa.int/web/sentinel/technical-guides/sentinel-2-msi/msi-instrument" rel="external nofollow noopener" target="_blank">push-broom scanner</a>: it builds the image line by line as it flies forward at about 7 km/s. Each band has its own line of detectors, and these lines sit one behind the other along the flight direction. So a point on the ground is seen first by the blue detectors, then a moment later by green, then by red. The bands are aligned afterwards so the static ground lines up, but anything that moved in between does not.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Band (10 m)</th>
+      <th>Delay after blue (s)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>B02 (blue)</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>B08 (near-infrared)</td>
+      <td>0.264</td>
+    </tr>
+    <tr>
+      <td>B03 (green)</td>
+      <td>0.527</td>
+    </tr>
+    <tr>
+      <td>B04 (red)</td>
+      <td>1.005</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><em>Delays from <a href="https://doi.org/10.5194/isprs-annals-V-1-2022-57-2022" rel="external nofollow noopener" target="_blank">Binet et al. (2022)</a>, quoting the ESA handbook. The 20 m and 60 m bands have longer delays (up to 2.6 s), but their pixels are too coarse for this.</em></p>
+
+<h2 id="why-whoosh">Why Whoosh?</h2>
+
+<p>With about 1 s between blue and red and 10 m pixel resolution, an object has to move at least ~10 m/s (36 km/h) to shift by one pixel, and it has to be big and bright enough to see at all. Whoosh, the <a href="https://en.wikipedia.org/wiki/High-speed_rail_in_Indonesia" rel="external nofollow noopener" target="_blank">Jakarta–Bandung high-speed railway</a>, fits nicely. It runs at up to 350 km/h, mostly on viaducts, and each train is <a href="https://china-emu.cn/EN/Trains/Model/Detail-12520-101-S.html" rel="external nofollow noopener" target="_blank">209 m long and 3.36 m wide</a>.</p>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_18_route-480.webp 480w,/assets/img/post_18_route-800.webp 800w,/assets/img/post_18_route-1400.webp 1400w," sizes="95vw" type="image/webp"></source>
+      
+    
+    <img src="/assets/img/post_18_route.webp" class="img-fluid rounded" width="100%" height="auto" alt="Map of the Whoosh high-speed railway running about 142 km from Halim in Jakarta, south-east to Padalarang and Tegalluar in Bandung, with kilometer marks every 20 km and other railways in light grey. A blue stretch at km 12.5 to 16 marks where a Bandung-bound train was caught leaving Halim, and an orange stretch at km 82.5 to 85 marks where a Jakarta-bound train was caught at cruising speed." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 1. The Whoosh route. The colored stretches are the two places where I caught trains.
+</div>
+
+<p>The math is simply shift = speed × delay:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Train and speed</th>
+      <th>Shift blue → red (1.005 s)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Whoosh, 300 km/h (cruising)</td>
+      <td>84 m (~8 pixels)</td>
+    </tr>
+    <tr>
+      <td>Whoosh, 150 km/h (leaving the station)</td>
+      <td>42 m (~4 pixels)</td>
+    </tr>
+    <tr>
+      <td>Jabodebek LRT, 80 km/h (top speed)</td>
+      <td>22 m (~2 pixels)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>At cruising speed the Whoosh moves almost half its own length in that one second, so the shift should be easy to see. For comparison, the <a href="https://p2k.stekom.ac.id/ensiklopedia/LRT_Jabodebek" rel="external nofollow noopener" target="_blank">Jabodebek LRT</a>, which I routinely take to commute, is half as long and rarely reaches its 80 km/h limit, so it would only show a pixel or two of colored fringe: not so easy to spot.</p>
+
+<h2 id="catching-the-bullet">Catching the Bullet</h2>
+
+<p>The train is long, but at 3.36 m wide it covers only a third of a pixel, so in a single image it mostly blends into the viaduct. To make it stand out, I took all the clean Sentinel-2 images of the track in a year and computed the median of every pixel. The train is almost never in the same spot twice, so the median is basically the empty track. Subtracting it from one date leaves static things grey and makes anything that changed, like a train, stand out (Figure 2).</p>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_18_median_subtracted-480.webp 480w,/assets/img/post_18_median_subtracted-800.webp 800w,/assets/img/post_18_median_subtracted-1400.webp 1400w," sizes="95vw" type="image/webp"></source>
+      
+    
+    <img src="/assets/img/post_18_median_subtracted.webp" class="img-fluid rounded" width="100%" height="auto" alt="Grid of Sentinel-2 image chips from 31 August 2026, two columns and four rows. Left column: near Halim, a dense neighborhood beside a wide elevated toll road, with a Bandung-bound train at 169 km/h. Right column: the middle of the line, a viaduct crossing green fields, with a Jakarta-bound train at 305 km/h. The top row is true color. The three rows below show the blue, green and red bands minus the yearly median: the background is flat grey and the train is a faint bright streak inside yellow corner marks, sitting slightly further along the track in each band." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 2. 31 August 2026, near Halim (left) and mid-line (right). Top: true color as recorded. Below: blue, green and red minus the median. The train is the bright streak inside the yellow corners.
+</div>
+
+<p>This helps a lot, but it is not a clean detector. The train is often only a few times brighter than the leftover noise, and the difference image also picks up every other change: cloud edges and shadows, haze, vegetation, and new construction along the track. So I found candidates semi-automatically and made the final call by eye.</p>
+
+<p>One thing works in our favor: Sentinel-2 passes at almost the same time every visit (on average around 10:19:54 in the morning, UTC+7), and trains run on a timetable. Once I found a train in one image, I knew where to look in the others. That gave me two recurring sightings: a Bandung-bound train leaving Halim, still accelerating, and a Jakarta-bound train cruising in the middle of the line.</p>
+
+<p>On some dates the train is not clearly visible because of noise or atmospheric effects; for this small exercise I simply ignored those. On other dates, the train is so bright, probably from sunlight reflecting off its roof, that the motion shows clearly even in true color (Figure 3). The front of the train only exists in the red band, the last one recorded, and the back only in the blue band, so the train turns into a rainbow streak.</p>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_18_rainbow_train-480.webp 480w,/assets/img/post_18_rainbow_train-800.webp 800w,/assets/img/post_18_rainbow_train-1400.webp 1400w," sizes="95vw" type="image/webp"></source>
+      
+    
+    <img src="/assets/img/post_18_rainbow_train.webp" class="img-fluid rounded" width="100%" height="auto" alt="Three horizontal strips of the same 1.2 km stretch of track on 12 October 2025, straightened so the track runs left to right. Top: the true color image, where the train shows as a short streak that is red at the front, then yellow and white, then cyan and blue at the back. Middle: the yearly median, showing the empty track. Bottom: the difference between the two, where everything static is grey and only the colorful train remains." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 3. The Jakarta-bound train on 12 October 2025, visible as a rainbow streak even in true color.
+</div>
+
+<h2 id="measuring-speed">Measuring Speed</h2>
+
+<p>In the median-subtracted bands below, the train is clearly visible, sitting in a slightly different place in each one (Figure 4).</p>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+    
+    <img src="/assets/img/post_18_train_bands.webp" class="img-fluid rounded" width="100%" height="auto" alt="Animation cycling through three frames of the same stretch of track on 14 March 2026: the blue band at 0 seconds, the green band at 0.527 seconds and the red band at 1.005 seconds. Each frame shows a true color strip and the band minus its median, where the train is a bright bar that steps toward Jakarta, about 90 meters in total over the one second." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 4. The fastest train I found, 14 March 2026, in blue (0 s), green (0.527 s) and red (1.005 s).
+</div>
+
+<p>To measure the shift, I straighten the track by sampling the image every 5 m along it, and take the train’s brightness profile in each band. Sliding the green and red profiles until they best match the blue one gives the shift of each band. The speed is then just the slope of shift against time (Figure 5). On 14 March 2026 the shifts were 42 m and 90 m, which gives about 90 m/s, or <strong>323 km/h</strong>.</p>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_18_speed_method-480.webp 480w,/assets/img/post_18_speed_method-800.webp 800w,/assets/img/post_18_speed_method-1400.webp 1400w," sizes="95vw" type="image/webp"></source>
+      
+    
+    <img src="/assets/img/post_18_speed_method.webp" class="img-fluid rounded" width="100%" height="auto" alt="Two charts. Left: brightness along the track for the blue, green and red bands, each showing a raised plateau about 200 meters long where the train is; the green plateau sits about 42 meters toward Jakarta from the blue one, and the red plateau about 90 meters. Right: the shift of each band plotted against its acquisition time, 0 meters at 0 seconds, minus 42 meters at 0.527 seconds and minus 90 meters at 1.005 seconds, with a straight line through them labeled slope 89.8 meters per second, 323 kilometers per hour." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 5. Left: the train's brightness along the track in each band. Right: shift against time; the slope is the speed.
+</div>
+
+<p>I skipped the near-infrared band: the train barely shows there because the surrounding vegetation is so bright.</p>
+
+<p>The main source of error is the background noise nudging the match. To estimate it, I pasted each train’s signal into difference images of the same stretch from other dates, where there was no train, and measured the speed again a few hundred times. The spread gives about ±5–8 km/h for the clean mid-line sightings and up to ±25 km/h for the weaker ones near Halim (Figure 6).</p>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_18_speed-480.webp 480w,/assets/img/post_18_speed-800.webp 800w,/assets/img/post_18_speed-1400.webp 1400w," sizes="95vw" type="image/webp"></source>
+      
+    
+    <img src="/assets/img/post_18_speed.webp" class="img-fluid rounded" width="100%" height="auto" alt="Chart of speed against date from July 2025 to October 2026 for 18 sightings, each with a thick 68 percent and a thin 95 percent error bar. Orange points, the Jakarta-bound train mid-line, sit between 226 and 323 kilometers per hour, below a dotted line at the 350 kilometer per hour top operating speed. Blue points, the Bandung-bound train leaving Halim, sit between 91 and 233 kilometers per hour with wider error bars." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 6. The speed of every sighting. Thick bars: 68% range; thin lines: 95% range.
+</div>
+
+<p>The two trains separate nicely: the Jakarta-bound one cruises at about 290–323 km/h, while the Bandung-bound one is still speeding up out of Halim at about 130–230 km/h.</p>
+
+<h2 id="is-the-train-in-the-same-place-every-day">Is the Train in the Same Place Every Day?</h2>
+
+<p>Out of all the Sentinel-2 passes in 2025–2026, I found a clear view of a train in 16 scenes (Figure 7). I only searched for the two trips I had found in my initial search, and I deliberately kept only the sightings where the signal was clearly visible, so this is not a full count of every train on the line.</p>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_18_overview-480.webp 480w,/assets/img/post_18_overview-800.webp 800w,/assets/img/post_18_overview-1400.webp 1400w," sizes="95vw" type="image/webp"></source>
+      
+    
+    <img src="/assets/img/post_18_overview.webp" class="img-fluid rounded" width="100%" height="auto" alt="Chart with one row per Sentinel-2 date, 16 dates from July 2025 to October 2026, and kilometers along the line from Halim to Tegalluar on the horizontal axis. Grey bars show where the track was clear of clouds. Blue right-pointing arrows near km 12 to 16 mark the Bandung-bound train with its speed, and orange left-pointing arrows near km 82 to 85 mark the Jakarta-bound train, with the fastest at 323 kilometers per hour on 14 March 2026." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 7. The 16 passes with a train. Grey bars: where the track was clear; arrows: each train, its direction and speed.
+</div>
+
+<p>To compare days fairly, there is one catch: Sentinel-2 is not perfectly punctual either. Its overpass time varied by up to 26 s between dates, and at 300 km/h that is about 2 km of travel. Since we know each train’s speed, I moved every sighting to the same clock time, 10:19:54 UTC+7, using position + speed × time difference (Figure 8).</p>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_18_location-480.webp 480w,/assets/img/post_18_location-800.webp 800w,/assets/img/post_18_location-1400.webp 1400w," sizes="95vw" type="image/webp"></source>
+      
+    
+    <img src="/assets/img/post_18_location.webp" class="img-fluid rounded" width="100%" height="auto" alt="Two stacked charts of position along the line against date. Top: the Jakarta-bound train mid-line; bottom: the Bandung-bound train leaving Halim. Hollow grey dots show where each train was seen at that day's overpass time, connected by a line to a filled dot showing where it would have been at 10:19:54. Labels give meters ahead or behind the median position: most are within about 1 kilometer, with outliers of 2.2 kilometers ahead on 5 October 2026 and 2.2 kilometers behind on 8 August 2026." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 8. Where each train was at 10:19:54 UTC+7. Hollow dots: where it was seen; filled dots: moved to the common time using its own speed.
+</div>
+
+<p>After that correction, both trains are usually within about 1 km of their typical position, which is roughly 12 s for the cruising train and 22 s for the one leaving Halim. The biggest outliers were 5 October 2026, when the Jakarta-bound train was about 25 s early, and 8 August 2026, when the Bandung-bound train was about 45 s late.</p>
+
+<h2 id="closing-thoughts">Closing Thoughts</h2>
+
+<p>It is quite satisfying that a one-second quirk of the sensor is enough to clock a 300 km/h train to within a few km/h, all from free data. The hard part is not the speed, it is finding the train: clouds and background noise mean only a fraction of passes catch one, and every detection still needs a human check. Slower targets like the LRT are probably out of reach, but anything big, bright and fast enough is fair game.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul>
+  <li><a href="https://sentinel.esa.int/web/sentinel/technical-guides/sentinel-2-msi/msi-instrument" rel="external nofollow noopener" target="_blank">Sentinel-2 MSI instrument (ESA)</a></li>
+  <li><a href="https://doi.org/10.5194/isprs-annals-V-1-2022-57-2022" rel="external nofollow noopener" target="_blank">Binet, Bergsma and Poulain (2022), Accurate Sentinel-2 inter-band time delays</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/High-speed_rail_in_Indonesia" rel="external nofollow noopener" target="_blank">High-speed rail in Indonesia (Wikipedia)</a></li>
+  <li><a href="https://china-emu.cn/EN/Trains/Model/Detail-12520-101-S.html" rel="external nofollow noopener" target="_blank">KCIC400AF specifications (china-emu.cn)</a></li>
+  <li><a href="https://p2k.stekom.ac.id/ensiklopedia/LRT_Jabodebek" rel="external nofollow noopener" target="_blank">LRT Jabodebek</a></li>
+</ul>
+
+    </div>
+  </article>
+
+  
+<aside class="author-box" aria-label="About the author">
+  <img class="author-box-photo" src="/assets/img/author_avatar.webp" alt="Muhamad Nasir Lukman" width="80" height="80" loading="lazy">
+  <div class="author-box-text">
+    <p class="author-box-name">
+      <a href="/">Muhamad Nasir Lukman</a>
+    </p>
+    <p class="author-box-bio">
+      Geospatial data scientist working on remote sensing for mining, environmental monitoring and law enforcement. Always happy to talk about Earth
+      observation work, collaborations and new opportunities.
+    </p>
+    <p class="author-box-links">
+      
+        <a href="mailto:muhamadnasirlukman@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
+      
+      
+        <a href="https://www.linkedin.com/in/nasirlukman" rel="external nofollow noopener" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+      
+    </p>
+  </div>
+</aside>
+
+
+  
+    
+      
+
+
+
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+
+
+  
+  <br>
+  <hr>
+  <br>
+  <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2>
+  <p class="mb-2">Here are some more articles you might like to read next:</p>
+  <ul>
+    
+      
+      
+      
+      <li class="my-2">
+        <a class="font-weight-bold" href="/blog/2025/mining-vessel/">Tracking Industrial and Artisanal Offshore Tin Mining Vessels with Sentinel-1</a>
+      </li>
+    
+      
+      
+      
+      <li class="my-2">
+        <a class="font-weight-bold" href="/blog/2025/bare-earth/">Building Sentinel-2 Bare Earth Mosaics for Indonesia</a>
+      </li>
+    
+      
+      
+      
+      <li class="my-2">
+        <a class="font-weight-bold" href="/blog/2026/satellites-stats-and-SEZs/">Satellites, Stats, and SEZs: Did the Mandalika MotoGP Circuit Transform Southern Lombok?</a>
+      </li>
+    
+  </ul>
+
+
+    
+  
+
+</div>
+
+    </div>
+
+    
+  <footer class="fixed-bottom" role="contentinfo">
+    <div class="container mt-0">
+      © Copyright 2026
+      Muhamad
+      Nasir
+      Lukman. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>.
+
+      
+      
+        Last updated: November 29, 2026.
+      
+    </div>
+  </footer>
+
+
+
+    <!-- JavaScripts -->
+    <!-- jQuery -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+
+    <!-- Bootstrap scripts (navbar toggle, dropdowns) -->
+<script src="/assets/js/bootstrap.bundle.min.js"></script>
+
+    
+
+    
+  <!-- Click-to-zoom images -->
+  <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.0.8/dist/medium-zoom.min.js" integrity="sha256-7PhEpEWEW0XXQ0k6kQrPKwuoIomz8R8IYyuU1Qew4P8=" crossorigin="anonymous"></script>
+  <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script>
+
+
+<!-- Table styling and code copy buttons -->
+<script src="/assets/js/no_defer.js?8a6b3184710868e7969429edb2c4bca5"></script>
+<script defer src="/assets/js/copy_code.js?906085072389244b4db0c89c5b1dd28d" type="text/javascript"></script>
+
+    
+    
+    
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NY818B7N0G"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      window.dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-NY818B7N0G');
+  </script>
+
+
+
+    
+  <!-- Scrolling Progress Bar -->
+  <script type="text/javascript">
+    /*
+     * This JavaScript code has been adapted from the article
+     * https://css-tricks.com/reading-position-indicator/ authored by Pankaj Parashar,
+     * published on the website https://css-tricks.com on the 7th of May, 2014.
+     * Couple of changes were made to the original code to make it compatible
+     * with the `al-foio` theme.
+     */
+    const progressBar = $('#progress');
+    /*
+     * We set up the bar after all elements are done loading.
+     * In some cases, if the images in the page are larger than the intended
+     * size they'll have on the page, they'll be resized via CSS to accomodate
+     * the desired size. This mistake, however, breaks the computations as the
+     * scroll size is computed as soon as the elements finish loading.
+     * To account for this, a minimal delay was introduced before computing the
+     * values.
+     */
+    window.onload = function () {
+      setTimeout(progressBarSetup, 50);
+    };
+    /*
+     * We set up the bar according to the browser.
+     * If the browser supports the progress element we use that.
+     * Otherwise, we resize the bar thru CSS styling
+     */
+    function progressBarSetup() {
+      if ('max' in document.createElement('progress')) {
+        initializeProgressElement();
+        $(document).on('scroll', function () {
+          progressBar.attr({ value: getCurrentScrollPosition() });
+        });
+        $(window).on('resize', initializeProgressElement);
+      } else {
+        resizeProgressBar();
+        $(document).on('scroll', resizeProgressBar);
+        $(window).on('resize', resizeProgressBar);
+      }
+    }
+    /*
+     * The vertical scroll position is the same as the number of pixels that
+     * are hidden from view above the scrollable area. Thus, a value > 0 is
+     * how much the user has scrolled from the top
+     */
+    function getCurrentScrollPosition() {
+      return $(window).scrollTop();
+    }
+
+    function initializeProgressElement() {
+      let navbarHeight = $('#navbar').outerHeight(true);
+      $('body').css({ 'padding-top': navbarHeight });
+      $('progress-container').css({ 'padding-top': navbarHeight });
+      progressBar.css({ top: navbarHeight });
+      progressBar.attr({
+        max: getDistanceToScroll(),
+        value: getCurrentScrollPosition(),
+      });
+    }
+    /*
+     * The offset between the html document height and the browser viewport
+     * height will be greater than zero if vertical scroll is possible.
+     * This is the distance the user can scroll
+     */
+    function getDistanceToScroll() {
+      return $(document).height() - $(window).height();
+    }
+
+    function resizeProgressBar() {
+      progressBar.css({ width: getWidthPercentage() + '%' });
+    }
+    // The scroll ratio equals the percentage to resize the bar
+    function getWidthPercentage() {
+      return (getCurrentScrollPosition() / getDistanceToScroll()) * 100;
+    }
+  </script>
+
+
+  </body>
+</html>

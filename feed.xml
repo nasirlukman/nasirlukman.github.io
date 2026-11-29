@@ -1,5 +1,350 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://nasirlukman.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://nasirlukman.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-11-29T06:02:37+00:00</updated><id>https://nasirlukman.github.io/feed.xml</id><title type="html">Earth.etc</title><subtitle>Remote sensing and geospatial data science blog by Muhamad Nasir Lukman: hyperspectral imaging, radar, and machine learning for mining, forest, and environmental monitoring.
-</subtitle><entry><title type="html">Watching an Open-Pit Mine From Space: Growth, Active Fronts, and Ground Movement</title><link href="https://nasirlukman.github.io/blog/2026/mine-monitoring/" rel="alternate" type="text/html" title="Watching an Open-Pit Mine From Space: Growth, Active Fronts, and Ground Movement" /><published>2026-11-20T20:36:10+00:00</published><updated>2026-11-20T20:36:10+00:00</updated><id>https://nasirlukman.github.io/blog/2026/mine-monitoring</id><content type="html" xml:base="https://nasirlukman.github.io/blog/2026/mine-monitoring/"><![CDATA[<p>For the past few weeks, I’ve been building a monitoring system for an open-pit mine in Indonesia. Mapping a mine from space is not new; I have written about it <a href="https://nasirlukman.github.io/blog/2025/illegal-mining/">before</a>. Most mine maps, though, answer only one question: <em>how big is the mine?</em> Once you start talking to the people who actually run (or oversee) a mine, the questions become more specific. What changed this month? Where are they actually digging right now? And is the ground they are <em>not</em> touching staying put?</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://nasirlukman.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://nasirlukman.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-11-29T06:28:34+00:00</updated><id>https://nasirlukman.github.io/feed.xml</id><title type="html">Earth.etc</title><subtitle>Remote sensing and geospatial data science blog by Muhamad Nasir Lukman: hyperspectral imaging, radar, and machine learning for mining, forest, and environmental monitoring.
+</subtitle><entry><title type="html">Catching the Bullet: Whoosh Train Speed from a Single Sentinel-2 Image</title><link href="https://nasirlukman.github.io/blog/2026/whoosh-train-speed/" rel="alternate" type="text/html" title="Catching the Bullet: Whoosh Train Speed from a Single Sentinel-2 Image" /><published>2026-11-28T12:40:00+00:00</published><updated>2026-11-28T12:40:00+00:00</updated><id>https://nasirlukman.github.io/blog/2026/whoosh-train-speed</id><content type="html" xml:base="https://nasirlukman.github.io/blog/2026/whoosh-train-speed/"><![CDATA[<p>A few weeks ago I stumbled upon a LinkedIn post that tried to capture the motion of a spinning wind turbine from a single Sentinel-2 image. The trick is that Sentinel-2 does not record all of its bands at exactly the same moment, so anything that moves ends up in a slightly different place in each band. That got me curious: what else moves fast enough, and is big enough, to show up? In this post I try it on Indonesia’s Whoosh high-speed train, the train I often take to visit my hometown in Bandung.</p>
+
+<h2 id="sentinel-2-does-not-take-all-its-bands-at-once">Sentinel-2 Does Not Take All Its Bands at Once</h2>
+
+<p>Sentinel-2 is a <a href="https://sentinel.esa.int/web/sentinel/technical-guides/sentinel-2-msi/msi-instrument">push-broom scanner</a>: it builds the image line by line as it flies forward at about 7 km/s. Each band has its own line of detectors, and these lines sit one behind the other along the flight direction. So a point on the ground is seen first by the blue detectors, then a moment later by green, then by red. The bands are aligned afterwards so the static ground lines up, but anything that moved in between does not.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Band (10 m)</th>
+      <th>Delay after blue (s)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>B02 (blue)</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>B08 (near-infrared)</td>
+      <td>0.264</td>
+    </tr>
+    <tr>
+      <td>B03 (green)</td>
+      <td>0.527</td>
+    </tr>
+    <tr>
+      <td>B04 (red)</td>
+      <td>1.005</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><em>Delays from <a href="https://doi.org/10.5194/isprs-annals-V-1-2022-57-2022">Binet et al. (2022)</a>, quoting the ESA handbook. The 20 m and 60 m bands have longer delays (up to 2.6 s), but their pixels are too coarse for this.</em></p>
+
+<h2 id="why-whoosh">Why Whoosh?</h2>
+
+<p>With about 1 s between blue and red and 10 m pixel resolution, an object has to move at least ~10 m/s (36 km/h) to shift by one pixel, and it has to be big and bright enough to see at all. Whoosh, the <a href="https://en.wikipedia.org/wiki/High-speed_rail_in_Indonesia">Jakarta–Bandung high-speed railway</a>, fits nicely. It runs at up to 350 km/h, mostly on viaducts, and each train is <a href="https://china-emu.cn/EN/Trains/Model/Detail-12520-101-S.html">209 m long and 3.36 m wide</a>.</p>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_18_route-480.webp 480w,/assets/img/post_18_route-800.webp 800w,/assets/img/post_18_route-1400.webp 1400w," sizes="95vw" type="image/webp" />
+      
+    
+    <img src="/assets/img/post_18_route.webp" class="img-fluid rounded" width="100%" height="auto" alt="Map of the Whoosh high-speed railway running about 142 km from Halim in Jakarta, south-east to Padalarang and Tegalluar in Bandung, with kilometer marks every 20 km and other railways in light grey. A blue stretch at km 12.5 to 16 marks where a Bandung-bound train was caught leaving Halim, and an orange stretch at km 82.5 to 85 marks where a Jakarta-bound train was caught at cruising speed." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 1. The Whoosh route. The colored stretches are the two places where I caught trains.
+</div>
+
+<p>The math is simply shift = speed × delay:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Train and speed</th>
+      <th>Shift blue → red (1.005 s)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Whoosh, 300 km/h (cruising)</td>
+      <td>84 m (~8 pixels)</td>
+    </tr>
+    <tr>
+      <td>Whoosh, 150 km/h (leaving the station)</td>
+      <td>42 m (~4 pixels)</td>
+    </tr>
+    <tr>
+      <td>Jabodebek LRT, 80 km/h (top speed)</td>
+      <td>22 m (~2 pixels)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>At cruising speed the Whoosh moves almost half its own length in that one second, so the shift should be easy to see. For comparison, the <a href="https://p2k.stekom.ac.id/ensiklopedia/LRT_Jabodebek">Jabodebek LRT</a>, which I routinely take to commute, is half as long and rarely reaches its 80 km/h limit, so it would only show a pixel or two of colored fringe: not so easy to spot.</p>
+
+<h2 id="catching-the-bullet">Catching the Bullet</h2>
+
+<p>The train is long, but at 3.36 m wide it covers only a third of a pixel, so in a single image it mostly blends into the viaduct. To make it stand out, I took all the clean Sentinel-2 images of the track in a year and computed the median of every pixel. The train is almost never in the same spot twice, so the median is basically the empty track. Subtracting it from one date leaves static things grey and makes anything that changed, like a train, stand out (Figure 2).</p>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_18_median_subtracted-480.webp 480w,/assets/img/post_18_median_subtracted-800.webp 800w,/assets/img/post_18_median_subtracted-1400.webp 1400w," sizes="95vw" type="image/webp" />
+      
+    
+    <img src="/assets/img/post_18_median_subtracted.webp" class="img-fluid rounded" width="100%" height="auto" alt="Grid of Sentinel-2 image chips from 31 August 2026, two columns and four rows. Left column: near Halim, a dense neighborhood beside a wide elevated toll road, with a Bandung-bound train at 169 km/h. Right column: the middle of the line, a viaduct crossing green fields, with a Jakarta-bound train at 305 km/h. The top row is true color. The three rows below show the blue, green and red bands minus the yearly median: the background is flat grey and the train is a faint bright streak inside yellow corner marks, sitting slightly further along the track in each band." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 2. 31 August 2026, near Halim (left) and mid-line (right). Top: true color as recorded. Below: blue, green and red minus the median. The train is the bright streak inside the yellow corners.
+</div>
+
+<p>This helps a lot, but it is not a clean detector. The train is often only a few times brighter than the leftover noise, and the difference image also picks up every other change: cloud edges and shadows, haze, vegetation, and new construction along the track. So I found candidates semi-automatically and made the final call by eye.</p>
+
+<p>One thing works in our favor: Sentinel-2 passes at almost the same time every visit (on average around 10:19:54 in the morning, UTC+7), and trains run on a timetable. Once I found a train in one image, I knew where to look in the others. That gave me two recurring sightings: a Bandung-bound train leaving Halim, still accelerating, and a Jakarta-bound train cruising in the middle of the line.</p>
+
+<p>On some dates the train is not clearly visible because of noise or atmospheric effects; for this small exercise I simply ignored those. On other dates, the train is so bright, probably from sunlight reflecting off its roof, that the motion shows clearly even in true color (Figure 3). The front of the train only exists in the red band, the last one recorded, and the back only in the blue band, so the train turns into a rainbow streak.</p>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_18_rainbow_train-480.webp 480w,/assets/img/post_18_rainbow_train-800.webp 800w,/assets/img/post_18_rainbow_train-1400.webp 1400w," sizes="95vw" type="image/webp" />
+      
+    
+    <img src="/assets/img/post_18_rainbow_train.webp" class="img-fluid rounded" width="100%" height="auto" alt="Three horizontal strips of the same 1.2 km stretch of track on 12 October 2025, straightened so the track runs left to right. Top: the true color image, where the train shows as a short streak that is red at the front, then yellow and white, then cyan and blue at the back. Middle: the yearly median, showing the empty track. Bottom: the difference between the two, where everything static is grey and only the colorful train remains." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 3. The Jakarta-bound train on 12 October 2025, visible as a rainbow streak even in true color.
+</div>
+
+<h2 id="measuring-speed">Measuring Speed</h2>
+
+<p>In the median-subtracted bands below, the train is clearly visible, sitting in a slightly different place in each one (Figure 4).</p>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+    
+    <img src="/assets/img/post_18_train_bands.webp" class="img-fluid rounded" width="100%" height="auto" alt="Animation cycling through three frames of the same stretch of track on 14 March 2026: the blue band at 0 seconds, the green band at 0.527 seconds and the red band at 1.005 seconds. Each frame shows a true color strip and the band minus its median, where the train is a bright bar that steps toward Jakarta, about 90 meters in total over the one second." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 4. The fastest train I found, 14 March 2026, in blue (0 s), green (0.527 s) and red (1.005 s).
+</div>
+
+<p>To measure the shift, I straighten the track by sampling the image every 5 m along it, and take the train’s brightness profile in each band. Sliding the green and red profiles until they best match the blue one gives the shift of each band. The speed is then just the slope of shift against time (Figure 5). On 14 March 2026 the shifts were 42 m and 90 m, which gives about 90 m/s, or <strong>323 km/h</strong>.</p>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_18_speed_method-480.webp 480w,/assets/img/post_18_speed_method-800.webp 800w,/assets/img/post_18_speed_method-1400.webp 1400w," sizes="95vw" type="image/webp" />
+      
+    
+    <img src="/assets/img/post_18_speed_method.webp" class="img-fluid rounded" width="100%" height="auto" alt="Two charts. Left: brightness along the track for the blue, green and red bands, each showing a raised plateau about 200 meters long where the train is; the green plateau sits about 42 meters toward Jakarta from the blue one, and the red plateau about 90 meters. Right: the shift of each band plotted against its acquisition time, 0 meters at 0 seconds, minus 42 meters at 0.527 seconds and minus 90 meters at 1.005 seconds, with a straight line through them labeled slope 89.8 meters per second, 323 kilometers per hour." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 5. Left: the train's brightness along the track in each band. Right: shift against time; the slope is the speed.
+</div>
+
+<p>I skipped the near-infrared band: the train barely shows there because the surrounding vegetation is so bright.</p>
+
+<p>The main source of error is the background noise nudging the match. To estimate it, I pasted each train’s signal into difference images of the same stretch from other dates, where there was no train, and measured the speed again a few hundred times. The spread gives about ±5–8 km/h for the clean mid-line sightings and up to ±25 km/h for the weaker ones near Halim (Figure 6).</p>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_18_speed-480.webp 480w,/assets/img/post_18_speed-800.webp 800w,/assets/img/post_18_speed-1400.webp 1400w," sizes="95vw" type="image/webp" />
+      
+    
+    <img src="/assets/img/post_18_speed.webp" class="img-fluid rounded" width="100%" height="auto" alt="Chart of speed against date from July 2025 to October 2026 for 18 sightings, each with a thick 68 percent and a thin 95 percent error bar. Orange points, the Jakarta-bound train mid-line, sit between 226 and 323 kilometers per hour, below a dotted line at the 350 kilometer per hour top operating speed. Blue points, the Bandung-bound train leaving Halim, sit between 91 and 233 kilometers per hour with wider error bars." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 6. The speed of every sighting. Thick bars: 68% range; thin lines: 95% range.
+</div>
+
+<p>The two trains separate nicely: the Jakarta-bound one cruises at about 290–323 km/h, while the Bandung-bound one is still speeding up out of Halim at about 130–230 km/h.</p>
+
+<h2 id="is-the-train-in-the-same-place-every-day">Is the Train in the Same Place Every Day?</h2>
+
+<p>Out of all the Sentinel-2 passes in 2025–2026, I found a clear view of a train in 16 scenes (Figure 7). I only searched for the two trips I had found in my initial search, and I deliberately kept only the sightings where the signal was clearly visible, so this is not a full count of every train on the line.</p>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_18_overview-480.webp 480w,/assets/img/post_18_overview-800.webp 800w,/assets/img/post_18_overview-1400.webp 1400w," sizes="95vw" type="image/webp" />
+      
+    
+    <img src="/assets/img/post_18_overview.webp" class="img-fluid rounded" width="100%" height="auto" alt="Chart with one row per Sentinel-2 date, 16 dates from July 2025 to October 2026, and kilometers along the line from Halim to Tegalluar on the horizontal axis. Grey bars show where the track was clear of clouds. Blue right-pointing arrows near km 12 to 16 mark the Bandung-bound train with its speed, and orange left-pointing arrows near km 82 to 85 mark the Jakarta-bound train, with the fastest at 323 kilometers per hour on 14 March 2026." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 7. The 16 passes with a train. Grey bars: where the track was clear; arrows: each train, its direction and speed.
+</div>
+
+<p>To compare days fairly, there is one catch: Sentinel-2 is not perfectly punctual either. Its overpass time varied by up to 26 s between dates, and at 300 km/h that is about 2 km of travel. Since we know each train’s speed, I moved every sighting to the same clock time, 10:19:54 UTC+7, using position + speed × time difference (Figure 8).</p>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_18_location-480.webp 480w,/assets/img/post_18_location-800.webp 800w,/assets/img/post_18_location-1400.webp 1400w," sizes="95vw" type="image/webp" />
+      
+    
+    <img src="/assets/img/post_18_location.webp" class="img-fluid rounded" width="100%" height="auto" alt="Two stacked charts of position along the line against date. Top: the Jakarta-bound train mid-line; bottom: the Bandung-bound train leaving Halim. Hollow grey dots show where each train was seen at that day's overpass time, connected by a line to a filled dot showing where it would have been at 10:19:54. Labels give meters ahead or behind the median position: most are within about 1 kilometer, with outliers of 2.2 kilometers ahead on 5 October 2026 and 2.2 kilometers behind on 8 August 2026." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 8. Where each train was at 10:19:54 UTC+7. Hollow dots: where it was seen; filled dots: moved to the common time using its own speed.
+</div>
+
+<p>After that correction, both trains are usually within about 1 km of their typical position, which is roughly 12 s for the cruising train and 22 s for the one leaving Halim. The biggest outliers were 5 October 2026, when the Jakarta-bound train was about 25 s early, and 8 August 2026, when the Bandung-bound train was about 45 s late.</p>
+
+<h2 id="closing-thoughts">Closing Thoughts</h2>
+
+<p>It is quite satisfying that a one-second quirk of the sensor is enough to clock a 300 km/h train to within a few km/h, all from free data. The hard part is not the speed, it is finding the train: clouds and background noise mean only a fraction of passes catch one, and every detection still needs a human check. Slower targets like the LRT are probably out of reach, but anything big, bright and fast enough is fair game.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul>
+  <li><a href="https://sentinel.esa.int/web/sentinel/technical-guides/sentinel-2-msi/msi-instrument">Sentinel-2 MSI instrument (ESA)</a></li>
+  <li><a href="https://doi.org/10.5194/isprs-annals-V-1-2022-57-2022">Binet, Bergsma and Poulain (2022), Accurate Sentinel-2 inter-band time delays</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/High-speed_rail_in_Indonesia">High-speed rail in Indonesia (Wikipedia)</a></li>
+  <li><a href="https://china-emu.cn/EN/Trains/Model/Detail-12520-101-S.html">KCIC400AF specifications (china-emu.cn)</a></li>
+  <li><a href="https://p2k.stekom.ac.id/ensiklopedia/LRT_Jabodebek">LRT Jabodebek</a></li>
+</ul>]]></content><author><name></name></author><category term="Other" /><category term="OSINT" /><category term="sentinel-2" /><category term="motion-detection" /><category term="high-speed-rail" /><category term="change-detection" /><category term="time-series" /><category term="indonesia" /><summary type="html"><![CDATA[Using the tiny time delay between Sentinel-2 bands to spot Indonesia's Whoosh high-speed train and measure its speed from a single image.]]></summary></entry><entry><title type="html">Watching an Open-Pit Mine From Space: Growth, Active Fronts, and Ground Movement</title><link href="https://nasirlukman.github.io/blog/2026/mine-monitoring/" rel="alternate" type="text/html" title="Watching an Open-Pit Mine From Space: Growth, Active Fronts, and Ground Movement" /><published>2026-11-20T20:36:10+00:00</published><updated>2026-11-20T20:36:10+00:00</updated><id>https://nasirlukman.github.io/blog/2026/mine-monitoring</id><content type="html" xml:base="https://nasirlukman.github.io/blog/2026/mine-monitoring/"><![CDATA[<p>For the past few weeks, I’ve been building a monitoring system for an open-pit mine in Indonesia. Mapping a mine from space is not new; I have written about it <a href="https://nasirlukman.github.io/blog/2025/illegal-mining/">before</a>. Most mine maps, though, answer only one question: <em>how big is the mine?</em> Once you start talking to the people who actually run (or oversee) a mine, the questions become more specific. What changed this month? Where are they actually digging right now? And is the ground they are <em>not</em> touching staying put?</p>
 
 <p>So instead of a single map, I ended up with four layers, each answering one of those questions. All of them are built from free satellite data: Landsat and Sentinel-2 (as <a href="https://hls.gsfc.nasa.gov/">HLS</a>), Sentinel-1 radar, ALOS PALSAR-2 ScanSAR, and interferometric products from <a href="https://hyp3-docs.asf.alaska.edu/">ASF HyP3</a>. This post walks through them one by one.</p>
 
@@ -2382,271 +2727,4 @@ The idea is simple: draw a polygon anywhere in the country, choose a year, and t
 
 <p>In this post, I simplified the image to just a few pixels and three bands so we can still visualize and reason about it in 3D space. In real-world remote sensing, however, we often work with millions of pixels and possibly hundreds of spectral bands, making direct visualization impossible. That’s why it’s helpful to build an intuitive understanding using simple 3D examples first. Once we grasp the core ideas in a space we can see, it becomes much easier to generalize those concepts mathematically to higher-dimensional data where we rely entirely on abstract reasoning and computation.</p>
 
-<p>Personally, I find that understanding the data representation used in each analytical method helps us think more clearly about how the method works, and also gives us the ability to adjust our analysis according to our needs. Instead of just following a fixed workflow, we can be more intentional in how we prepare and structure our data. This flexibility becomes especially important as we deal with more complex remote sensing problems, where no single representation fits all use cases.</p>]]></content><author><name></name></author><category term="Other" /><category term="machine-learning" /><category term="deep-learning" /><category term="object-based-classification" /><category term="image-analysis" /><summary type="html"><![CDATA[A practical overview of image data structures in remote sensing (data cubes, flattened matrices, feature-space vectors, and graphs) and what each enables.]]></summary></entry><entry><title type="html">Revisiting NDFI: A Flexible Index for Forest Monitoring and Beyond</title><link href="https://nasirlukman.github.io/blog/2025/ndfi/" rel="alternate" type="text/html" title="Revisiting NDFI: A Flexible Index for Forest Monitoring and Beyond" /><published>2025-06-28T23:36:10+00:00</published><updated>2025-06-28T23:36:10+00:00</updated><id>https://nasirlukman.github.io/blog/2025/ndfi</id><content type="html" xml:base="https://nasirlukman.github.io/blog/2025/ndfi/"><![CDATA[<h1 id="introduction">Introduction</h1>
-
-<p>The <a href="https://registry.verra.org/app/projectDetail/VCS/5085">Tond Tenga Project</a> in Burkina Faso was the <a href="https://esgnews.com/verra-registers-first-carbon-project-under-icvcm-approved-methodology/">first</a> verified Afforestation, Reforestation, and Revegetation (ARR) project under <a href="https://verra.org/methodologies/vm0047-afforestation-reforestation-and-revegetation-v1-1/">VM0047</a>. As part of their biomass stocking index methodology, they use the Normalized Difference Fraction Index (NDFI), calculated from Landsat 8 and 9 Operational Land Imager (OLI) scenes. This caught my interest and motivated me to revisit the method. In this blog, I’ll write down my notes and key takeaways, both for my own reference and for others who want to understand the core ideas behind the NDFI.</p>
-
-<p>At first glance, the name sounds similar to other well-known remote sensing indices like NDVI or NDWI. But unlike those indices, NDFI isn’t a simple equation applied to standard satellite bands. In fact, I think NDFI in remote sensing should be seen more as a general concept or approach in feature engineering, rather than a fixed index. Let’s unpack that in more detail.</p>
-
-<h1 id="a-quick-look-at-spectral-mixture-analysis-sma">A Quick Look at Spectral Mixture Analysis (SMA)</h1>
-
-<p>NDFI was originally developed to map forest canopy damage caused by selective logging and fires in the Amazon, introduced by <a href="https://www.sciencedirect.com/science/article/abs/pii/S0034425705002385">Souza et al. (2005)</a>. It’s based on a method called spectral mixture analysis (SMA), or spectral unmixing. It is something I’ve written about multiple times on this blog. But for completeness, let’s go over a quick refresher.</p>
-
-<p>SMA starts from a classic remote sensing problem: a single pixel often contains multiple objects. For example, take the pixel shown in the image below:</p>
-
-<div class="row mt-3">
-    <div class="col-sm mt-3 mt-md-0">
-        
-
-
-
-<figure>
-  <picture>
-    <!--
-      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
-      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
-    -->
-    
-      
-        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
-        <source class="responsive-img-srcset" srcset="/assets/img/post_12_mixture_example-480.webp 480w,/assets/img/post_12_mixture_example-800.webp 800w,/assets/img/post_12_mixture_example-1400.webp 1400w," sizes="95vw" type="image/webp" />
-      
-    
-    <img src="/assets/img/post_12_mixture_example.webp" class="img-fluid rounded" width="100%" height="auto" alt="Illustration of how a single pixel can contain multiple objects of interest, and how the reflected light captured by the satellite sensor is a mixture of each object's reflectance." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
-  </picture>
-
-  
-</figure>
-
-    </div>
-</div>
-<div class="caption">
-    Figure 1. Illustration of how one pixel can contain multiple objects of interest, and how what the satellite captures is actually a mixed reflectance signal of each individual object. 
-</div>
-
-<p>Within that one 10 x 10 m pixel, we have two tree crowns, some grassy ground, and part of a dirt road. In SMA, these individual components are called endmembers. From spectroscopy, we know that different materials reflect and absorb light in different ways; this behavior across wavelengths is what we call a spectral signature.</p>
-
-<p>Trees, grass, and soil each have their own characteristic spectral signatures. In multispectral or hyperspectral images, these differences let us distinguish one endmember from another. But when several endmembers are mixed within a single pixel, the resulting spectral signal is a mixed spectrum, and that makes it harder to classify the pixel using a simple “match-the-spectrum” approach.</p>
-
-<p>SMA becomes useful for two main reasons. First, because a mixed pixel hides the original spectral signature of each object, it becomes hard to classify each pixel directly using traditional approaches. SMA helps us make sense of that mix. Second, sometimes we want to get more detailed information than what the resolution of the image allows. For example, we might want to estimate the tree canopy cover inside a single pixel, even if that pixel covers 10 or 30 meters on the ground. SMA lets us break down that pixel and estimate the proportion of each endmember inside it.</p>
-
-<p>SMA typically assumes a linear mixing model, where each endmember’s spectral signature is multiplied by its area fraction, and then summed. In matrix notation, we can write it as:</p>
-
-\[\mathbf{y} = \mathbf{E} \mathbf{a}\]
-
-<p>where \(\mathbf{y}\) is the mixed spectrum that the sensor captures, \(\mathbf{E}\) is the endmember spectra matrix where each column represents a single endmember spectrum, and \(\mathbf{a}\) is the area fraction vector, which sums to one.</p>
-
-<p>In most SMA workflows, we assume that the endmember spectra \(\mathbf{E}\) are known. We won’t go into how to extract the endmembers here, but common approaches include using spectral libraries, manually selecting the purest pixels, or applying automated methods like N-FINDR, which I’ve explained in more detail <a href="https://nasirlukman.github.io/blog/2024/nfindr/">here</a>.</p>
-
-<p>The main goal is to solve for the vector \(\mathbf{a}\), which gives us the area fraction of each endmember inside the pixel. This is usually done by solving a constrained optimization problem (non-negative, sum-to-one constraints). You can refer to the equation I used in my earlier post <a href="https://nasirlukman.github.io/blog/2024/distance/">here</a>.</p>
-
-<p>Now, is the linear mixing assumption reasonable? 
-This assumption holds true if we assume a completely flat and smooth surface, as illustrated in the image below.</p>
-
-<div class="row mt-3">
-    <div class="col-sm mt-3 mt-md-0">
-        
-
-
-
-<figure>
-  <picture>
-    <!--
-      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
-      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
-    -->
-    
-      
-        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
-        <source class="responsive-img-srcset" srcset="/assets/img/post_12_simple_mixture-480.webp 480w,/assets/img/post_12_simple_mixture-800.webp 800w,/assets/img/post_12_simple_mixture-1400.webp 1400w," sizes="95vw" type="image/webp" />
-      
-    
-    <img src="/assets/img/post_12_simple_mixture.webp" class="img-fluid rounded" width="100%" height="auto" alt="Illustration of the surface assumption under which the linear mixing model holds. On a completely flat and smooth surface, each light ray hits only one object before it is reflected and captured by the sensor, so what the sensor captures is simply a linear combination of each object's spectral signature weighted by its area proportion." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
-  </picture>
-
-  
-</figure>
-
-    </div>
-</div>
-<div class="caption">
-    Figure 2. Illustration of flat and smooth surface conditions where linear mixing holds true.
-</div>
-
-<p>In this scenario, each light ray from the sun (\(\mathbf{R}_0\)) interacts with only one object before reflecting into the sensor. In this case, both \(\mathbf{R}_1\) and \(\mathbf{R}_2\) are pure reflectances (endmember’s spectral signature) of object 1 and object 2, respectively. What the sensor receives is simply a linear combination of these reflectances weighted by their respective area fractions.</p>
-
-<p>However, real-world surfaces are obviously more complex. For example, consider the next image, which better reflects a realistic, vegetated surface:</p>
-
-<div class="row mt-3">
-    <div class="col-sm mt-3 mt-md-0">
-        
-
-
-
-<figure>
-  <picture>
-    <!--
-      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
-      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
-    -->
-    
-      
-        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
-        <source class="responsive-img-srcset" srcset="/assets/img/post_12_complex_mixture-480.webp 480w,/assets/img/post_12_complex_mixture-800.webp 800w,/assets/img/post_12_complex_mixture-1400.webp 1400w," sizes="95vw" type="image/webp" />
-      
-    
-    <img src="/assets/img/post_12_complex_mixture.webp" class="img-fluid rounded" width="100%" height="auto" alt="More realistic condition of a vegetated Earth surface. In this case, each light ray hits multiple objects before being reflected to the sensor. This complex interaction between light and multiple objects causes the mixture to deviate from the linear model." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
-  </picture>
-
-  
-</figure>
-
-    </div>
-</div>
-<div class="caption">
-    Figure 3. A more realistic illustration of a vegetated Earth surface
-</div>
-
-<p>Due to the complex condition of the real surface, light doesn’t just bounce off one object. It often reflects multiple times between different objects before reaching the sensor. For instance, in the image above, \(\mathbf{R}_1\) is the normal reflectance from the ground, which will be equal to the ground spectral signature. Then we have \(\mathbf{R}_2\), which is the reflectance from the tree trunk. But here, the light hitting the trunk isn’t direct sunlight anymore; it has already been reflected off the ground. So if we have a reference endmember spectrum for tree bark, it will not be equal to \(\mathbf{R}_2\), because the endmember spectrum was measured assuming direct sunlight as the source. Finally, \(\mathbf{R}_3\) becomes even more complex, as it involves light that has already been reflected multiple times. These multi-bounce interactions are why the signal the sensor receives doesn’t follow a simple linear mixture of the endmember spectra. The assumption breaks down when multiple scattering effects become significant.</p>
-
-<p>I bring this up because I think it is important to be aware of the limitations of this approach and to acknowledge that there are methods that try to model this more realistically. For example, <a href="https://link.springer.com/chapter/10.1007/978-3-319-04126-1_19">bilinear mixing models</a> have been shown to perform better in vegetated areas. I also discussed a more physics-based nonlinear model in my earlier research on <a href="https://nasirlukman.github.io/blog/2024/bayes-unmixing/">mineral mixtures</a>.</p>
-
-<p>That being said, modeling the precise interaction of light and matter on Earth’s surface is, for most practical purposes, nearly impossible. And once you go down that path, it’s easy to over-engineer the problem and fall into a rabbit hole: adding tons of complexity for only marginal performance gains.</p>
-
-<p>It helps to remember that each time light reflects, it loses intensity. So usually, the strongest contribution to the final signal is from the first object the light hits. For a lot of real-world remote sensing tasks, the linear model gives a good enough approximation. If it doesn’t, then it’s time to explore something more complex.</p>
-
-<h1 id="ndfi">NDFI</h1>
-
-<p>After a long (but necessary) introduction about SMA, now it’s time to talk about NDFI itself.</p>
-
-<p>In the original paper, the authors used Green Vegetation (GV), Non-Photosynthetic Vegetation (NPV), Soil, and Shadow as their endmembers. Since their goal was to detect selectively logged and burned forests, these were the classes they considered useful. The underlying idea is that undisturbed forest has a high proportion of GV, while disturbed forest has more NPV and Soil. So in the original implementation, NDFI grouped all green vegetation into a single GV class.</p>
-
-<p>However, when we apply regular spectral unmixing in forested areas, we run into a common problem: shadows. Forest canopies often cast strong shadows, which can dominate parts of the spectral signal and throw off the GV proportion. To correct for this, the original method normalized the GV fraction by the proportion of non-shadow in the pixel:</p>
-
-\[GV_{\text{Shade}} = \frac{GV}{1 - \text{Shade}}\]
-
-<p>After this correction, they calculated the normalized difference between the corrected GV and the combined NPV + Soil fraction using this equation:</p>
-
-\[\text{NDFI} = \frac{GV_{\text{shade}} - (NPV + Soil)}{GV_{\text{shade}} + NPV + Soil}\]
-
-<p>This simple adjustment makes a big difference. By correcting GV for shade and structuring the index around the key land cover fractions, NDFI performs very well for what it was originally designed to do.</p>
-
-<p>However, if we want to use NDFI for a different purpose, for example as a predictor for above-ground biomass (AGB), then a critical adaptation of the index may be useful. Intuitively, I think separating trees from grass or shrubs would be helpful, since they have very different biomass, even though both are green vegetation.</p>
-
-<p>The main concept of NDFI still holds. What changes is the definition of the endmembers and how we combine them in the index. For instance, in a biomass mapping application, we may want to compute the proportion of tree cover relative to all other land cover types (grass, shrub, NPV, soil, etc.). That way, NDFI becomes more aligned with the information we care about.</p>
-
-<p>And of course, endmember selection is flexible. Different ecoregions may require different class definitions depending on which surface types are important—or which ones can be safely ignored.</p>
-
-<h1 id="example-ndfi-in-tropical-forest-using-sentinel-2">Example: NDFI in Tropical Forest Using Sentinel-2</h1>
-
-<p>Let’s use Sentinel-2 imagery to look at a tropical rainforest area in Borneo as an example. Below is the RGB image of the area, along with the NDFI result. The NDFI here is computed using Tree, Grass, Soil, and Shadow as the endmembers. The endmember spectra were extracted manually from the image.</p>
-
-<p>There are some buildings visible, but I didn’t include them as endmembers since they’re irrelevant for this analysis. I also couldn’t find a convincing candidate for NPV in this area, so I excluded it. Therefore, the NDFI in this example is calculated by comparing the shadow-corrected Tree fraction with the sum of Grass and Soil fractions.</p>
-
-<div class="row mt-3">
-    <div class="col-sm mt-3 mt-md-0">
-        
-
-
-
-<figure>
-  <picture>
-    <!--
-      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
-      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
-    -->
-    
-      
-        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
-        <source class="responsive-img-srcset" srcset="/assets/img/post_12_rgb_and_ndfi-480.webp 480w,/assets/img/post_12_rgb_and_ndfi-800.webp 800w,/assets/img/post_12_rgb_and_ndfi-1400.webp 1400w," sizes="95vw" type="image/webp" />
-      
-    
-    <img src="/assets/img/post_12_rgb_and_ndfi.webp" class="img-fluid rounded" width="100%" height="auto" alt="RGB composite of Sentinel-2 imagery over a tropical forest in Borneo (left) and the NDFI result showing the fraction of shadow-corrected tree cover compared to soil and grass (right)." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
-  </picture>
-
-  
-</figure>
-
-    </div>
-</div>
-<div class="caption">
-    Figure 4. Sentinel-2 RGB image on the left, and the NDFI result on the right.
-</div>
-
-<p>A high NDFI value (shown in red) indicates a higher proportion of tree canopy inside a pixel, which usually suggests denser forest. Areas in yellow or orange still have tree canopy dominance, but are less dense. Regions in green to blue have minimal or no tree cover.</p>
-
-<p>Even visually, we can already see that this image helps distinguish dense forest, which likely has higher AGB, from sparser or degraded forest. In the context of a stocking index, the next step would be to explore the relationship between this NDFI output and AGB modeled from field measurements.</p>
-
-<p>It’s also important to point out that generating NDFI requires us to first compute the fractional abundance of each endmember from the spectral unmixing. This intermediate result can be useful on its own. For instance, the Soil fraction alone is quite effective at highlighting small roads, which can be a valuable input layer for downstream tasks like road detection using deep learning.</p>
-
-<div class="row mt-3">
-    <div class="col-sm mt-3 mt-md-0">
-        
-
-
-
-<figure>
-  <picture>
-    <!--
-      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
-      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
-    -->
-    
-      
-        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
-        <source class="responsive-img-srcset" srcset="/assets/img/post_12_soil_fractions-480.webp 480w,/assets/img/post_12_soil_fractions-800.webp 800w,/assets/img/post_12_soil_fractions-1400.webp 1400w," sizes="95vw" type="image/webp" />
-      
-    
-    <img src="/assets/img/post_12_soil_fractions.webp" class="img-fluid rounded" width="100%" height="auto" alt="Spectral unmixing result showing the soil fraction inside every pixel of the image, useful as an input for deep learning road detection models." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
-  </picture>
-
-  
-</figure>
-
-    </div>
-</div>
-<div class="caption">
-    Figure 5. Soil fraction as an intermediate result in the NDFI computation. This image is also useful if the goal is to detect small dirt roads, for example. Notice the small dirt road to the west of the main road, previously hardly visible in the original RGB image.
-</div>
-
-<p>And for standard visualization purposes, it’s also useful to combine the fraction layers into a false-color composite to visualize how different land cover types are distributed spatially.</p>
-
-<div class="row mt-3">
-    <div class="col-sm mt-3 mt-md-0">
-        
-
-
-
-<figure>
-  <picture>
-    <!--
-      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
-      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
-    -->
-    
-      
-        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
-        <source class="responsive-img-srcset" srcset="/assets/img/post_12_false_color-480.webp 480w,/assets/img/post_12_false_color-800.webp 800w,/assets/img/post_12_false_color-1400.webp 1400w," sizes="95vw" type="image/webp" />
-      
-    
-    <img src="/assets/img/post_12_false_color.webp" class="img-fluid rounded" width="100%" height="auto" alt="False-color composite combining the soil, tree, and grass fraction layers from spectral unmixing of Sentinel-2 imagery over a tropical forest in Borneo." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
-  </picture>
-
-  
-</figure>
-
-    </div>
-</div>
-<div class="caption">
-    Figure 6. False-color composite combining the soil, tree, and grass fractions. This visualization helps make the spatial distribution of land cover types easier to interpret for human analysis.
-</div>
-
-<h1 id="my-takeaway">My Takeaway</h1>
-
-<p>I was doing some quick research on above-ground biomass when I stumbled back upon this method. While thinking more carefully about it, and while writing this post, I realized a few important general takeaways about doing remote sensing analysis.</p>
-
-<p>First, it’s tempting to just take some well-known equation, apply it to our data, and call it a day. On the other extreme, we might overthink the physics and math behind the problem, end up overengineering the solution, and spend a lot of time, effort, and money, only to gain marginal improvements in the final result.</p>
-
-<p>Ideally, we should aim for something in between. We invest time early on to build a solid understanding of the fundamentals, clarify the real goal of the analysis, and consider the available resources. Then we design a solution that balances practicality, accuracy, and efficiency.</p>
-
-<p>In the end, good remote sensing work is not just about applying the right method, but about applying the right level of thinking about the goal, the problem, the solution, and the constraints.</p>]]></content><author><name></name></author><category term="Environment" /><category term="spectral-unmixing" /><category term="forest-monitoring" /><category term="biomass" /><category term="sentinel-2" /><summary type="html"><![CDATA[A practical look at the Normalized Difference Fraction Index (NDFI): its spectral unmixing roots, forest monitoring origins, and use for biomass mapping.]]></summary></entry></feed>
+<p>Personally, I find that understanding the data representation used in each analytical method helps us think more clearly about how the method works, and also gives us the ability to adjust our analysis according to our needs. Instead of just following a fixed workflow, we can be more intentional in how we prepare and structure our data. This flexibility becomes especially important as we deal with more complex remote sensing problems, where no single representation fits all use cases.</p>]]></content><author><name></name></author><category term="Other" /><category term="machine-learning" /><category term="deep-learning" /><category term="object-based-classification" /><category term="image-analysis" /><summary type="html"><![CDATA[A practical overview of image data structures in remote sensing (data cubes, flattened matrices, feature-space vectors, and graphs) and what each enables.]]></summary></entry></feed>
