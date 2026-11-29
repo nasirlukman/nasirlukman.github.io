@@ -169,12 +169,3 @@ After that correction, both trains are usually within about 1 km of their typica
 ## Closing Thoughts
 
 It is quite satisfying that a one-second quirk of the sensor is enough to clock a 300 km/h train to within a few km/h, all from free data. Whoosh is just one example, though. Anything that is big enough, bright enough and fast enough should leave the same colorful trail. What other movement do you think we could detect and measure this way?
-
-## Sources
-
-- [Sentinel-2 MSI instrument (ESA)](https://sentinel.esa.int/web/sentinel/technical-guides/sentinel-2-msi/msi-instrument)
-- [Binet, Bergsma and Poulain (2022), Accurate Sentinel-2 inter-band time delays](https://doi.org/10.5194/isprs-annals-V-1-2022-57-2022)
-- [Sentinel-2 Data Quality Report (ESA)](https://sentinel.esa.int/documents/247904/685211/Sentinel-2+Data+Quality+Report)
-- [High-speed rail in Indonesia (Wikipedia)](https://en.wikipedia.org/wiki/High-speed_rail_in_Indonesia)
-- [KCIC400AF specifications (china-emu.cn)](https://china-emu.cn/EN/Trains/Model/Detail-12520-101-S.html)
-- [LRT Jabodebek](https://p2k.stekom.ac.id/ensiklopedia/LRT_Jabodebek)
