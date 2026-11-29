@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://nasirlukman.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://nasirlukman.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-11-29T06:28:34+00:00</updated><id>https://nasirlukman.github.io/feed.xml</id><title type="html">Earth.etc</title><subtitle>Remote sensing and geospatial data science blog by Muhamad Nasir Lukman: hyperspectral imaging, radar, and machine learning for mining, forest, and environmental monitoring.
-</subtitle><entry><title type="html">Catching the Bullet: Whoosh Train Speed from a Single Sentinel-2 Image</title><link href="https://nasirlukman.github.io/blog/2026/whoosh-train-speed/" rel="alternate" type="text/html" title="Catching the Bullet: Whoosh Train Speed from a Single Sentinel-2 Image" /><published>2026-11-28T12:40:00+00:00</published><updated>2026-11-28T12:40:00+00:00</updated><id>https://nasirlukman.github.io/blog/2026/whoosh-train-speed</id><content type="html" xml:base="https://nasirlukman.github.io/blog/2026/whoosh-train-speed/"><![CDATA[<p>A few weeks ago I stumbled upon a LinkedIn post that tried to capture the motion of a spinning wind turbine from a single Sentinel-2 image. The trick is that Sentinel-2 does not record all of its bands at exactly the same moment, so anything that moves ends up in a slightly different place in each band. That got me curious: what else moves fast enough, and is big enough, to show up? In this post I try it on Indonesia’s Whoosh high-speed train, the train I often take to visit my hometown in Bandung.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://nasirlukman.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://nasirlukman.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-11-29T13:36:31+00:00</updated><id>https://nasirlukman.github.io/feed.xml</id><title type="html">Earth.etc</title><subtitle>Remote sensing and geospatial data science blog by Muhamad Nasir Lukman: hyperspectral imaging, radar, and machine learning for mining, forest, and environmental monitoring.
+</subtitle><entry><title type="html">Catching the Bullet: Whoosh Train Speed from a Single Sentinel-2 Image</title><link href="https://nasirlukman.github.io/blog/2026/whoosh-train-speed/" rel="alternate" type="text/html" title="Catching the Bullet: Whoosh Train Speed from a Single Sentinel-2 Image" /><published>2026-11-28T20:00:00+00:00</published><updated>2026-11-28T20:00:00+00:00</updated><id>https://nasirlukman.github.io/blog/2026/whoosh-train-speed</id><content type="html" xml:base="https://nasirlukman.github.io/blog/2026/whoosh-train-speed/"><![CDATA[<p>A few weeks ago I stumbled upon a LinkedIn post that tried to capture the motion of a spinning wind turbine from a single Sentinel-2 image. The trick is that Sentinel-2 does not record all of its bands at exactly the same moment, so anything that moves ends up in a slightly different place in each band. That got me curious to find out what else moves fast enough, and is big enough, for its movement to show up in a single Sentinel-2 image. In this post I try it on Indonesia’s Whoosh high-speed train, the train I often take to visit my hometown in Bandung.</p>
 
 <h2 id="sentinel-2-does-not-take-all-its-bands-at-once">Sentinel-2 Does Not Take All Its Bands at Once</h2>
 
@@ -36,7 +36,7 @@
 
 <h2 id="why-whoosh">Why Whoosh?</h2>
 
-<p>With about 1 s between blue and red and 10 m pixel resolution, an object has to move at least ~10 m/s (36 km/h) to shift by one pixel, and it has to be big and bright enough to see at all. Whoosh, the <a href="https://en.wikipedia.org/wiki/High-speed_rail_in_Indonesia">Jakarta–Bandung high-speed railway</a>, fits nicely. It runs at up to 350 km/h, mostly on viaducts, and each train is <a href="https://china-emu.cn/EN/Trains/Model/Detail-12520-101-S.html">209 m long and 3.36 m wide</a>.</p>
+<p>With about 1 s between blue and red and 10 m pixels, an object has to move at least ~10 m/s (36 km/h) to shift by one pixel, and it has to be big and bright enough to see at all. Whoosh, the <a href="https://en.wikipedia.org/wiki/High-speed_rail_in_Indonesia">Jakarta–Bandung high-speed railway</a>, fits nicely. It runs about 142 km from Halim (Jakarta) to Tegalluar (Bandung) at up to 350 km/h, mostly on viaducts, and each train is <a href="https://china-emu.cn/EN/Trains/Model/Detail-12520-101-S.html">209 m long and 3.36 m wide</a>. Figure 1 shows the route, including the two stretches where I ended up catching trains.</p>
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
@@ -65,39 +65,14 @@
     </div>
 </div>
 <div class="caption">
-    Figure 1. The Whoosh route. The colored stretches are the two places where I caught trains.
+    Figure 1. The Whoosh route. The colored stretches are where I caught trains (more on them below): blue is just after Halim, where the train is still accelerating, and orange is in the middle part of the line, where it is cruising at high speed.
 </div>
 
-<p>The math is simply shift = speed × delay:</p>
-
-<table>
-  <thead>
-    <tr>
-      <th>Train and speed</th>
-      <th>Shift blue → red (1.005 s)</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Whoosh, 300 km/h (cruising)</td>
-      <td>84 m (~8 pixels)</td>
-    </tr>
-    <tr>
-      <td>Whoosh, 150 km/h (leaving the station)</td>
-      <td>42 m (~4 pixels)</td>
-    </tr>
-    <tr>
-      <td>Jabodebek LRT, 80 km/h (top speed)</td>
-      <td>22 m (~2 pixels)</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>At cruising speed the Whoosh moves almost half its own length in that one second, so the shift should be easy to see. For comparison, the <a href="https://p2k.stekom.ac.id/ensiklopedia/LRT_Jabodebek">Jabodebek LRT</a>, which I routinely take to commute, is half as long and rarely reaches its 80 km/h limit, so it would only show a pixel or two of colored fringe: not so easy to spot.</p>
+<p>The math is simply shift = speed × delay. At its top speed of 350 km/h (about 97 m/s), the Whoosh moves about 98 m between the blue and red bands: roughly 10 pixels, or almost half its own length. That should be easy to see. For comparison, the <a href="https://p2k.stekom.ac.id/ensiklopedia/LRT_Jabodebek">Jabodebek LRT</a>, which I routinely take to commute, is half as long and rarely reaches its 80 km/h limit, so it would only show a pixel or two of colored fringe.</p>
 
 <h2 id="catching-the-bullet">Catching the Bullet</h2>
 
-<p>The train is long, but at 3.36 m wide it covers only a third of a pixel, so in a single image it mostly blends into the viaduct. To make it stand out, I took all the clean Sentinel-2 images of the track in a year and computed the median of every pixel. The train is almost never in the same spot twice, so the median is basically the empty track. Subtracting it from one date leaves static things grey and makes anything that changed, like a train, stand out (Figure 2).</p>
+<p>The train is long, but at 3.36 m wide it covers only a third of a pixel, so in a single image it mostly blends into the viaduct. To make it stand out, I took all the clean Sentinel-2 images of the track in a year and computed the median of every pixel, which gives the typical look of the track. Subtracting that median from a single date removes everything that stays the same and highlights what changed, including moving targets like the train (Figure 2).</p>
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
@@ -126,14 +101,14 @@
     </div>
 </div>
 <div class="caption">
-    Figure 2. 31 August 2026, near Halim (left) and mid-line (right). Top: true color as recorded. Below: blue, green and red minus the median. The train is the bright streak inside the yellow corners.
+    Figure 2. 31 August 2026, near Halim (left) and mid-line (right). Top: true color as recorded. Below: blue, green and red minus the median. The train is the bright streak inside the yellow corners. Note how removing the median highlights the train compared to the original true-color image.
 </div>
 
 <p>This helps a lot, but it is not a clean detector. The train is often only a few times brighter than the leftover noise, and the difference image also picks up every other change: cloud edges and shadows, haze, vegetation, and new construction along the track. So I found candidates semi-automatically and made the final call by eye.</p>
 
-<p>One thing works in our favor: Sentinel-2 passes at almost the same time every visit (on average around 10:19:54 in the morning, UTC+7), and trains run on a timetable. Once I found a train in one image, I knew where to look in the others. That gave me two recurring sightings: a Bandung-bound train leaving Halim, still accelerating, and a Jakarta-bound train cruising in the middle of the line.</p>
+<p>One thing works in our favor: Sentinel-2 passes at almost the same time every visit (about 10:20 in the morning, UTC+7), and trains run on a timetable. So while a scheduled train is never in exactly the same pixels, it is always in roughly the same stretch of track. Once I found a train in one image, I knew which stretch to search in the others. That gave me two recurring sightings, the colored stretches in Figure 1: a Bandung-bound train about 12–16 km out of Halim, still accelerating, and a Jakarta-bound train around km 83–85 of 142, cruising through the middle part of the line.</p>
 
-<p>On some dates the train is not clearly visible because of noise or atmospheric effects; for this small exercise I simply ignored those. On other dates, the train is so bright, probably from sunlight reflecting off its roof, that the motion shows clearly even in true color (Figure 3). The front of the train only exists in the red band, the last one recorded, and the back only in the blue band, so the train turns into a rainbow streak.</p>
+<p>On some dates the train is not clearly visible because of noise or atmospheric effects; for this small exercise I simply ignored those. On other dates, the train is so bright, probably from sunlight reflecting off its roof, that the motion shows clearly even in true color (Figure 3). The front of the train only exists in the red band, the last one recorded, and the back only in the blue band, so the train turns into a rainbow streak. That also means a single true-color image tells us which way the train is heading: always toward its red end. In Figure 3 the red end points left, toward Jakarta.</p>
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
@@ -153,7 +128,7 @@
         <source class="responsive-img-srcset" srcset="/assets/img/post_18_rainbow_train-480.webp 480w,/assets/img/post_18_rainbow_train-800.webp 800w,/assets/img/post_18_rainbow_train-1400.webp 1400w," sizes="95vw" type="image/webp" />
       
     
-    <img src="/assets/img/post_18_rainbow_train.webp" class="img-fluid rounded" width="100%" height="auto" alt="Three horizontal strips of the same 1.2 km stretch of track on 12 October 2025, straightened so the track runs left to right. Top: the true color image, where the train shows as a short streak that is red at the front, then yellow and white, then cyan and blue at the back. Middle: the yearly median, showing the empty track. Bottom: the difference between the two, where everything static is grey and only the colorful train remains." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
+    <img src="/assets/img/post_18_rainbow_train.webp" class="img-fluid rounded" width="100%" height="auto" alt="Three horizontal strips of the same 1.2 km stretch of track on 12 October 2025, straightened so the track runs left to right with Jakarta on the left. Top: the true color image, where the train shows as a short streak that is red at its left end, then yellow and white, then cyan and blue at the right end. Middle: the yearly median, showing the empty track. Bottom: the difference between the two, where everything static is grey and only the colorful train remains." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
   </picture>
 
   
@@ -162,12 +137,12 @@
     </div>
 </div>
 <div class="caption">
-    Figure 3. The Jakarta-bound train on 12 October 2025, visible as a rainbow streak even in true color.
+    Figure 3. The Jakarta-bound train on 12 October 2025, visible as a rainbow streak even in true color. The track is straightened, with Jakarta to the left.
 </div>
 
-<h2 id="measuring-speed">Measuring Speed</h2>
+<h2 id="estimating-speed">Estimating Speed</h2>
 
-<p>In the median-subtracted bands below, the train is clearly visible, sitting in a slightly different place in each one (Figure 4).</p>
+<p>In the median-subtracted bands the train sits in a slightly different place in each one (Figure 4). This is exactly what I was hoping to see, and it is very satisfying to watch. The next logical step is to measure the speed.</p>
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
@@ -228,9 +203,11 @@
     Figure 5. Left: the train's brightness along the track in each band. Right: shift against time; the slope is the speed.
 </div>
 
-<p>I skipped the near-infrared band: the train barely shows there because the surrounding vegetation is so bright.</p>
+<p>I skipped the near-infrared band: vegetation is so bright in near-infrared that the train barely shows there.</p>
 
-<p>The main source of error is the background noise nudging the match. To estimate it, I pasted each train’s signal into difference images of the same stretch from other dates, where there was no train, and measured the speed again a few hundred times. The spread gives about ±5–8 km/h for the clean mid-line sightings and up to ±25 km/h for the weaker ones near Halim (Figure 6).</p>
+<p>How precise is that? The biggest source of error is the background: leftover noise from haze, vegetation, buildings and the sensor itself can nudge the match. To estimate it, I pasted each train’s signal into difference images of the same stretch from other dates where no train was found nearby, added a small random misalignment between the bands (ESA guarantees they line up <a href="https://sentinel.esa.int/documents/247904/685211/Sentinel-2+Data+Quality+Report">within 0.3 pixel</a>), and measured the speed again a few hundred times. Because this repeats the whole measurement on real 10 m pixels, the effect of the coarse resolution is already part of the result. The spread gives about ±5–8 km/h for the clean mid-line sightings and up to ±25 km/h for the weaker ones near Halim (Figure 6).</p>
+
+<p>These error bars leave out one thing: the band delays are not exactly the same everywhere in the image, but vary by up to about 2%. Since speed is shift divided by time, that could add a few km/h on top, up to about ±6 km/h for the fastest train.</p>
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
@@ -266,7 +243,7 @@
 
 <h2 id="is-the-train-in-the-same-place-every-day">Is the Train in the Same Place Every Day?</h2>
 
-<p>Out of all the Sentinel-2 passes in 2025–2026, I found a clear view of a train in 16 scenes (Figure 7). I only searched for the two trips I had found in my initial search, and I deliberately kept only the sightings where the signal was clearly visible, so this is not a full count of every train on the line.</p>
+<p>Out of 68 Sentinel-2 passes in 2025–2026, I found a train in 16 (Figure 7). I only searched for these two trips, so this is not a full count of every train on the line.</p>
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
@@ -298,7 +275,7 @@
     Figure 7. The 16 passes with a train. Grey bars: where the track was clear; arrows: each train, its direction and speed.
 </div>
 
-<p>To compare days fairly, there is one catch: Sentinel-2 is not perfectly punctual either. Its overpass time varied by up to 26 s between dates, and at 300 km/h that is about 2 km of travel. Since we know each train’s speed, I moved every sighting to the same clock time, 10:19:54 UTC+7, using position + speed × time difference (Figure 8).</p>
+<p>To compare days fairly, we need to take into account that Sentinel-2 is not perfectly punctual either. Its overpass time varied by up to 26 s between dates, and at 300 km/h that is about 2 km of travel. Since we know each train’s speed, I moved every sighting to the same clock time, the average overpass time of 10:19:54 UTC+7, using position + speed × time difference (Figure 8).</p>
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
@@ -334,13 +311,14 @@
 
 <h2 id="closing-thoughts">Closing Thoughts</h2>
 
-<p>It is quite satisfying that a one-second quirk of the sensor is enough to clock a 300 km/h train to within a few km/h, all from free data. The hard part is not the speed, it is finding the train: clouds and background noise mean only a fraction of passes catch one, and every detection still needs a human check. Slower targets like the LRT are probably out of reach, but anything big, bright and fast enough is fair game.</p>
+<p>It is quite satisfying that a one-second quirk of the sensor is enough to clock a 300 km/h train to within a few km/h, all from free data. Whoosh is just one example, though. Anything that is big enough, bright enough and fast enough should leave the same colorful trail. What other movement do you think we could detect and measure this way?</p>
 
 <h2 id="sources">Sources</h2>
 
 <ul>
   <li><a href="https://sentinel.esa.int/web/sentinel/technical-guides/sentinel-2-msi/msi-instrument">Sentinel-2 MSI instrument (ESA)</a></li>
   <li><a href="https://doi.org/10.5194/isprs-annals-V-1-2022-57-2022">Binet, Bergsma and Poulain (2022), Accurate Sentinel-2 inter-band time delays</a></li>
+  <li><a href="https://sentinel.esa.int/documents/247904/685211/Sentinel-2+Data+Quality+Report">Sentinel-2 Data Quality Report (ESA)</a></li>
   <li><a href="https://en.wikipedia.org/wiki/High-speed_rail_in_Indonesia">High-speed rail in Indonesia (Wikipedia)</a></li>
   <li><a href="https://china-emu.cn/EN/Trains/Model/Detail-12520-101-S.html">KCIC400AF specifications (china-emu.cn)</a></li>
   <li><a href="https://p2k.stekom.ac.id/ensiklopedia/LRT_Jabodebek">LRT Jabodebek</a></li>
