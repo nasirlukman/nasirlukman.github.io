@@ -37,10 +37,10 @@ With about 1 s between blue and red and 10 m pixels, an object has to move at le
     </div>
 </div>
 <div class="caption">
-    Figure 1. The Whoosh route. The colored stretches are where I caught trains (more on them below): blue is just after Halim, where the train is still accelerating, and orange is in the middle part of the line, where it is cruising at high speed.
+    Figure 1. The Whoosh route. The colored stretches are where I caught trains (more on them below). Blue is just after Halim, where the train is still accelerating, and orange is in the middle part of the line, where it is cruising at high speed.
 </div>
 
-The math is simply shift = speed × delay. At its top speed of 350 km/h (about 97 m/s), the Whoosh moves about 98 m between the blue and red bands: roughly 10 pixels, or almost half its own length. That should be easy to see. For comparison, the [Jabodebek LRT](https://p2k.stekom.ac.id/ensiklopedia/LRT_Jabodebek), which I routinely take to commute, is half as long and rarely reaches its 80 km/h limit, so it would only show a pixel or two of colored fringe.
+The math is simply shift = speed × delay. At its top speed of 350 km/h (about 97 m/s), the Whoosh moves about 98 m between the blue and red bands, roughly 10 pixels, or almost half its own length. That should be easy to see. For comparison, the [Jabodebek LRT](https://p2k.stekom.ac.id/ensiklopedia/LRT_Jabodebek), which I routinely take to commute, is half as long and rarely reaches its 80 km/h limit, so it would only show a pixel or two of colored fringe.
 
 ## Catching the Bullet
 
@@ -59,11 +59,11 @@ The train is long, but at 3.36 m wide it covers only a third of a pixel, so in a
     Figure 2. 31 August 2026, near Halim (left) and mid-line (right). Top: true color as recorded. Below: blue, green and red minus the median. The train is the bright streak inside the yellow corners. Note how removing the median highlights the train compared to the original true-color image.
 </div>
 
-This helps a lot, but it is not a clean detector. The train is often only a few times brighter than the leftover noise, and the difference image also picks up every other change: cloud edges and shadows, haze, vegetation, and new construction along the track. So I found candidates semi-automatically and made the final call by eye.
+This helps a lot, but it is not a clean detector. The train is often only a few times brighter than the leftover noise, and the difference image also picks up every other change such as cloud edges and shadows, haze, vegetation, and new construction along the track. So I found candidates semi-automatically and made the final call by eye.
 
-One thing works in our favor: Sentinel-2 passes at almost the same time every visit (about 10:20 in the morning, UTC+7), and trains run on a timetable. So while a scheduled train is never in exactly the same pixels, it is always in roughly the same stretch of track. Once I found a train in one image, I knew which stretch to search in the others. That gave me two recurring sightings, the colored stretches in Figure 1: a Bandung-bound train about 12–16 km out of Halim, still accelerating, and a Jakarta-bound train around km 83–85 of 142, cruising through the middle part of the line.
+One thing works in our favor is that Sentinel-2 passes at almost the same time every visit (about 10:20 in the morning, UTC+7), and trains run on a timetable. So while a scheduled train is never in exactly the same pixels, it is always in roughly the same stretch of track. Once I found a train in one image, I knew which stretch to search in the others. That gave me two recurring sightings, the colored stretches in Figure 1: a Bandung-bound train about 12–16 km out of Halim, still accelerating, and a Jakarta-bound train around km 83–85 of 142, cruising through the middle part of the line.
 
-On some dates the train is not clearly visible because of noise or atmospheric effects; for this small exercise I simply ignored those. On other dates, the train is so bright, probably from sunlight reflecting off its roof, that the motion shows clearly even in true color (Figure 3). The front of the train only exists in the red band, the last one recorded, and the back only in the blue band, so the train turns into a rainbow streak. That also means a single true-color image tells us which way the train is heading: always toward its red end. In Figure 3 the red end points left, toward Jakarta.
+On some dates the train is not clearly visible because of noise or atmospheric effects; for this small exercise I simply ignored those. On other dates, the train is so bright, probably from sunlight reflecting off its roof, that the motion shows clearly even in true color (Figure 3). The front of the train only exists in the red band, the last one recorded, and the back only in the blue band, so the train turns into a rainbow streak. That also means a single true-color image tells us which way the train is heading (always toward its red end). In Figure 3 the red end points left, toward Jakarta.
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
@@ -113,9 +113,9 @@ To measure the shift, I straighten the track by sampling the image every 5 m alo
 
 I skipped the near-infrared band: vegetation is so bright in near-infrared that the train barely shows there.
 
-How precise is that? The biggest source of error is the background: leftover noise from haze, vegetation, buildings and the sensor itself can nudge the match. To estimate it, I pasted each train's signal into difference images of the same stretch from other dates where no train was found nearby, added a small random misalignment between the bands (ESA guarantees they line up [within 0.3 pixel](https://sentinel.esa.int/documents/247904/685211/Sentinel-2+Data+Quality+Report)), and measured the speed again a few hundred times. Because this repeats the whole measurement on real 10 m pixels, the effect of the coarse resolution is already part of the result. The spread gives about ±5–8 km/h for the clean mid-line sightings and up to ±25 km/h for the weaker ones near Halim (Figure 6).
+How precise is that? The biggest source of error is the background which consist of leftover noise from haze, vegetation, buildings and the sensor itself can nudge the match. To estimate it, I pasted each train's signal into difference images of the same stretch from other dates where no train was found nearby, added a small random misalignment between the bands (ESA guarantees they line up [within 0.3 pixel](https://sentinel.esa.int/documents/247904/685211/Sentinel-2+Data+Quality+Report)), and measured the speed again a few hundred times. Because this repeats the whole measurement on real 10 m pixels, the effect of the coarse resolution is already part of the result. The spread gives about ±5–8 km/h for the clean mid-line sightings and up to ±25 km/h for the weaker ones near Halim (Figure 6).
 
-These error bars leave out one thing: the band delays are not exactly the same everywhere in the image, but vary by up to about 2%. Since speed is shift divided by time, that could add a few km/h on top, up to about ±6 km/h for the fastest train.
+The band delays are not exactly the same everywhere in the image, but vary by up to about 2%. Since speed is shift divided by time, that could add a few km/h on top, up to about ±6 km/h for the fastest train. The Jakarta-bound one cruises at about 290–323 km/h, while the Bandung-bound one is still speeding up out of Halim at about 130–230 km/h.
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
@@ -130,7 +130,6 @@ These error bars leave out one thing: the band delays are not exactly the same e
     Figure 6. The speed of every sighting. Thick bars: 68% range; thin lines: 95% range.
 </div>
 
-The two trains separate nicely: the Jakarta-bound one cruises at about 290–323 km/h, while the Bandung-bound one is still speeding up out of Halim at about 130–230 km/h.
 
 ## Is the Train in the Same Place Every Day?
 
