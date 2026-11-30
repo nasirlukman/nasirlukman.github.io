@@ -100,7 +100,7 @@ Together, these make a loop: fire degrades the peat, and degraded peat burns aga
 
 A fair objection is that burned peat might just sit in fire-prone landscapes, so of course it burns more. To check, I compared previously burned peat only with nearby peat (1–5 km away) that had not burned since 2015. The burned peat was still about eight times more likely to burn. The result also holds when I allow for errors in fire location, and in Sumatra and Kalimantan separately.
 
-A few caveats. Fire detections are not burned area, and smoldering peat fires under thick haze are often missed. Some repeat detections in plantations may be deliberate land-clearing burns. "Not burned since 2015" peat may have burned before 2015, which would make the real difference larger, not smaller. And the peat map stops at about 2.5°N, so Aceh, North Sumatra and North Kalimantan are not included.
+A few caveats. Fire detections are not burned area, and smoldering peat fires under thick haze are often missed. Some repeat detections in plantations may be deliberate land-clearing burns. "Not burned since 2015" peat may have burned before 2015, which would make the real difference larger, not smaller.
 
 
 ## Conclusion
