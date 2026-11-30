@@ -96,7 +96,7 @@ In the median-subtracted bands the train sits in a slightly different place in e
     Figure 4. The fastest train I found, 14 March 2026, in blue (0 s), green (0.527 s) and red (1.005 s).
 </div>
 
-To measure the shift, I straighten the track by sampling the image every 5 m along it, and take the train's brightness profile in each band. Sliding the green and red profiles until they best match the blue one gives the shift of each band. The speed is then just the slope of shift against time (Figure 5). On 14 March 2026 the shifts were 42 m and 90 m, which gives about 90 m/s, or **323 km/h**.
+To measure the shift, I straighten the track by sampling the image every 5 m along it, and take the train's brightness profile in each band. Sliding the green and red profiles until they best match the blue one gives the shift of each band. The speed is then just the slope of shift against time (Figure 5). On this particular example, the shifts were 42 m and 90 m, which gives about 90 m/s, or **323 km/h** which match the expected cruising speed of the train!
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
