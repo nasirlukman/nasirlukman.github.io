@@ -688,8 +688,6 @@
     Figure 5. Left: the train's brightness along the track in each band. Right: shift against time; the slope is the speed.
 </div>
 
-<p>I skipped the near-infrared band: vegetation is so bright in near-infrared that the train barely shows there.</p>
-
 <p>How precise is that? The biggest source of error is the background which consist of leftover noise from haze, vegetation, buildings and the sensor itself can nudge the match. To estimate it, I pasted each train’s signal into difference images of the same stretch from other dates where no train was found nearby, added a small random misalignment between the bands (ESA guarantees they line up <a href="https://sentinel.esa.int/documents/247904/685211/Sentinel-2+Data+Quality+Report" rel="external nofollow noopener" target="_blank">within 0.3 pixel</a>), and measured the speed again a few hundred times. Because this repeats the whole measurement on real 10 m pixels, the effect of the coarse resolution is already part of the result. The spread gives about ±5–8 km/h for the clean mid-line sightings and up to ±25 km/h for the weaker ones near Halim (Figure 6).</p>
 
 <p>The band delays are not exactly the same everywhere in the image, but vary by up to about 2%. Since speed is shift divided by time, that could add a few km/h on top, up to about ±6 km/h for the fastest train. The Jakarta-bound one cruises at about 290–323 km/h, while the Bandung-bound one is still speeding up out of Halim at about 130–230 km/h.</p>
