@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://nasirlukman.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://nasirlukman.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-30T13:01:26+00:00</updated><id>https://nasirlukman.github.io/feed.xml</id><title type="html">Earth.etc</title><subtitle>Remote sensing and geospatial data science blog by Muhamad Nasir Lukman: hyperspectral imaging, radar, and machine learning for mining, forest, and environmental monitoring.
-</subtitle><entry><title type="html">Can Satellites Help Inform Trading Decisions?</title><link href="https://nasirlukman.github.io/blog/2026/coal-river/" rel="alternate" type="text/html" title="Can Satellites Help Inform Trading Decisions?" /><published>2026-12-01T20:00:00+00:00</published><updated>2026-12-01T20:00:00+00:00</updated><id>https://nasirlukman.github.io/blog/2026/coal-river</id><content type="html" xml:base="https://nasirlukman.github.io/blog/2026/coal-river/"><![CDATA[<p>El Niño is best known in Indonesia for drought and <a href="https://nasirlukman.github.io/blog/2026/peat-repeated-fire/">fires</a>. For open-pit coal mines, though, it should actually help. Rain makes haul roads slippery, fills pits with water, and stops work. Fewer rainy days mean more effective working hours, so we would expect coal production to go up.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://nasirlukman.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://nasirlukman.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-30T13:38:10+00:00</updated><id>https://nasirlukman.github.io/feed.xml</id><title type="html">Earth.etc</title><subtitle>Remote sensing and geospatial data science blog by Muhamad Nasir Lukman: hyperspectral imaging, radar, and machine learning for mining, forest, and environmental monitoring.
+</subtitle><entry><title type="html">Can Satellites Help Inform Trading Decisions?</title><link href="https://nasirlukman.github.io/blog/2026/coal-river/" rel="alternate" type="text/html" title="Can Satellites Help Inform Trading Decisions?" /><published>2026-12-01T20:00:00+00:00</published><updated>2026-12-01T20:00:00+00:00</updated><id>https://nasirlukman.github.io/blog/2026/coal-river</id><content type="html" xml:base="https://nasirlukman.github.io/blog/2026/coal-river/"><![CDATA[<p>El Niño is best known in Indonesia for drought and <a href="https://nasirlukman.github.io/blog/2026/peat-repeated-fire/">fires</a>. For open-pit coal mines, though, it is expected to increase production. Rain makes haul roads slippery, fills pits with water, and stops work. Fewer rainy days mean more effective working hours, so more coal can be dug.</p>
 
 <p>But it is not that simple. In Kalimantan, a lot of coal is transported by river, and the same dry season that helps the mine also lowers the water. If the river becomes too shallow for loaded barges, the coal is stuck, no matter how much of it has been dug up.</p>
 
@@ -7,7 +7,7 @@
 
 <p>In this post, I use Sentinel-1 radar to see where the river shrank, compare that with each company’s sales and share price, and look at how far a measurement like this can inform a trading decision.</p>
 
-<p><em>This is a simple ilustration of how extracted feature from satellite imagery can corelate with the market. This is not an investment advice.</em></p>
+<p><em>This is a simple illustration of how a feature extracted from satellite imagery can relate to the market. It is not investment advice.</em></p>
 
 <h2 id="same-river-different-place">Same River, Different Place</h2>
 
@@ -58,7 +58,7 @@
     Figure 1. Water area in August to October 2026 against the median of the same months in 2017 to 2025.
 </div>
 
-<p>From August to October, the Barito lost <strong>21%</strong> of its usual water area near Tuhup and <strong>14%</strong> at Buntok, halfway down. At Kelanis, it lost <strong>nothing</strong>. The river shrank exactly where one company loads its coal, and not where the other one does.</p>
+<p>From August to October, the Barito had <strong>21%</strong> less water area than usual near Tuhup and <strong>14%</strong> less at Buntok, halfway down. Both were the lowest in the ten years of data. At Kelanis, the water area stayed at its <strong>normal</strong> level. The river shrank most along the route that one company depends on, and not where the other one loads.</p>
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
@@ -119,7 +119,27 @@
 
 <p>At Buntok, which ADMR’s barges have to pass, the water area dropped quickly in July and August. By <strong>17 August</strong>, it had been unusually low (below the 10th percentile for the time of year) on three passes in a row, which I treat as an alarm. It stayed low until October.</p>
 
-<p>This matches what people saw on the ground. On 21 August, <a href="https://news.detik.com/berita/d-8629322/sungai-barito-kering-bak-gurun-pasir-transportasi-sungai-hampir-lumpuh">the weather agency reported</a> wide sandbanks in the same regency, and a water level of only 0.6 m further upstream at Muara Teweh, where 5 to 11.5 m is normal. Coal was reportedly <a href="https://www.jakartamu.com/el-nino-mengeringkan-sungai-menghambat-batu-bara-menguji-ketahanan-energi-indonesia-30620">held up since July</a>, and some producers declared force majeure.</p>
+<p>Water area is not the same as depth, though, and depth is what a loaded barge needs. A river can become narrower and still keep a deep channel, or keep its width and become too shallow. So 21% less water area does not mean 21% less coal. The radar shows that the river was under stress, and where. Whether barges could still pass has to come from other evidence:</p>
+
+<ul>
+  <li>
+    <p><strong>Upstream</strong>, the reports agree with the radar. The water level at Tuhup Port was <a href="https://investasi.kontan.co.id/news/sungai-barito-surut-pengiriman-batubara-alamtri-minerals-admr-diproyeksi-turun-40">about 14 m</a>, while 19 to 23 m is ideal. At Muara Teweh, it was <a href="https://news.detik.com/berita/d-8629322/sungai-barito-kering-bak-gurun-pasir-transportasi-sungai-hampir-lumpuh">only 0.6 m</a>, where 5 to 11.5 m is normal. Some producers <a href="https://www.argusmedia.com/en/news-and-insights/latest-market-news/2869712-barito-river-bottleneck-hits-indonesian-coal-flows">declared force majeure</a>.</p>
+  </li>
+  <li>
+    <p><strong>Downstream</strong>, the evidence is mixed. Kelanis was <a href="https://www.rikopedia.com/2026/09/logistik-batubara-macet-sungai-barito.html">reported as still navigable</a> in September, but <a href="https://www.bigmint.co/insights/detail/indonesia-may-deny-2027-production-quotas-to-coal-miners-missing-domestic-supply-targets-792397">another report</a> put the depth of the middle and lower Barito at only 3 to 4 m. The water area at Kelanis would not show that.</p>
+  </li>
+</ul>
+
+<details>
+  <summary><strong>How I measured the water area</strong></summary>
+  <ul>
+    <li><strong>Data:</strong> Sentinel-1 GRD images (IW mode, VV polarization) from Google Earth Engine, January 2017 to November 2026. I used one orbit track per site, so the viewing angle is always the same. In 2026, there was one image every 12 days.</li>
+    <li><strong>Area:</strong> a box of about 10 by 10 km at each site. Inside it, I only looked at the usual river plus 100 m on each side, where the usual river is water in more than 50% of the observations in the JRC Global Surface Water map. This leaves out most seasonal wetland, but it still includes small tributaries and oxbow lakes inside the box.</li>
+    <li><strong>Water:</strong> each image is smoothed with a 30 m median filter, and pixels below &minus;16 dB are counted as water. The threshold is the same for all sites and dates. Wind on the water can make it look brighter, so single images can be wrong.</li>
+    <li><strong>Percent change:</strong> the median of all images from August to October 2026 (seven per site), compared with the same median for each year from 2017 to 2025. Normal is the middle value of those nine years. Averaging in other reasonable ways changes the results by about 2 percentage points at most.</li>
+    <li><strong>Alarm:</strong> each image is compared with all images from earlier years taken within 30 days of the same date. Three in a row below the 10th percentile is an alarm.</li>
+  </ul>
+</details>
 
 <h2 id="what-happened-to-the-coal">What Happened to the Coal</h2>
 
@@ -155,7 +175,21 @@
 
 <p>ADMR sold <a href="https://www.mediakompeten.co.id/admr-laba-bisnis-aluminium">0.73 million tonnes</a> in the third quarter, less than half of its usual amount. AADI, on the same river, sold 7% <em>more</em>. As late as 10 September, one broker still <a href="https://investasi.kontan.co.id/news/sungai-barito-surut-pengiriman-batubara-alamtri-minerals-admr-diproyeksi-turun-40">expected</a> about 1 million tonnes from ADMR.</p>
 
-<p>So the original El Niño idea was right after all, but only for the companies that could deliver.</p>
+<p>The other companies in Figure 4 help to put this in context, because each of them moves its coal differently:</p>
+
+<ul>
+  <li>
+    <p><strong>Indo Tambangraya Megah (ITMG)</strong> was partly exposed. Two of its mines ship on the Mahakam, where it <a href="https://www.rctiplus.com/news/detail/ekonomi/5469259/indo-tambangraya--itmg--akui-biaya-pengiriman-batu-bara-naik-40-persen-imbas-sungai-mahakam-surut">cut barge loads by about half</a>. Its Indominco mine is close to the sea and was not affected, and total sales still rose 4%.</p>
+  </li>
+  <li>
+    <p><strong>Bukit Asam (PTBA)</strong> sends coal <a href="https://ekonomi.bisnis.com/read/20260506/44/1971905/fondasi-tangguh-emas-hitam-menuju-swasembada-energi">by train</a> from its mines in South Sumatra to the port. Its sales rose 5%.</p>
+  </li>
+  <li>
+    <p><strong>Bumi Resources (BUMI)</strong> has its largest mine near the coast, with a <a href="https://www.kpc.co.id/?p=3782">13 km conveyor</a> to its own terminal. Its sales rose 12%, the most of the five.</p>
+  </li>
+</ul>
+
+<p>This fits the expectation we started with. In a dry year, the miners that could still get their coal out sold a bit more than before, and the one that depended on the upper river sold much less. Five companies in one quarter cannot prove that the weather was the reason, since sales also depend on orders, quotas, and prices. But ADMR is clearly the exception, and its route is what sets it apart.</p>
 
 <h2 id="what-happened-to-the-shares">What Happened to the Shares</h2>
 
@@ -186,20 +220,66 @@
     </div>
 </div>
 <div class="caption">
-    Figure 5. ADMR and AADI share prices around the river alarm at Buntok. Daily prices from Yahoo Finance, dividends included.
+    Figure 5. ADMR and AADI share prices around the river alarm at Buntok. Daily closing prices from Yahoo Finance, adjusted for dividends and stock splits.
 </div>
 
 <p>The two stocks moved closely together until late August. Counting from 20 August, three days after the river alarm at Buntok, ADMR was <strong>down 26%</strong> by the end of October, and AADI was <strong>up 16%</strong>.</p>
 
-<p>I would not credit the river for all of that. The whole Jakarta market <a href="https://www.mediakompeten.co.id/ihsg-turun-30-oktober-2026">fell 16.7% in October</a>, and the two companies differ: ADMR sells coking coal and now aluminium, while AADI sells thermal coal. Some of ADMR’s coal was also <a href="https://www.brights.id/en/research-and-news/research-report/alamtri-resources-indonesia-adroij-rp2600-buy-tp-rp3300-coal-laggard-with-intact-price-tailwind">delayed rather than lost</a>. What the satellite measures is the river. The river limits how much coal gets out. The share price is one more step away.</p>
+<p>It is tempting to stop here, but the comparison changes when we add the rest of the market:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>Coal sales, Q3 against H1 average</th>
+      <th>Share price, 20 August to 30 October</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ADMR</td>
+      <td>−53%</td>
+      <td>−26%</td>
+    </tr>
+    <tr>
+      <td>ITMG</td>
+      <td>+4%</td>
+      <td>−2%</td>
+    </tr>
+    <tr>
+      <td>PTBA</td>
+      <td>+5%</td>
+      <td>+35%</td>
+    </tr>
+    <tr>
+      <td>AADI</td>
+      <td>+7%</td>
+      <td>+16%</td>
+    </tr>
+    <tr>
+      <td>BUMI</td>
+      <td>+12%</td>
+      <td>−37%</td>
+    </tr>
+    <tr>
+      <td>Jakarta index (IHSG)</td>
+      <td> </td>
+      <td>−22%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The Jakarta index fell from <a href="https://databoks.katadata.co.id/pasar/statistik/6a86cbe3d5cfd/ihsg-menguat-tembus-level-6500-kamis-20-agustus-2026">6,502</a> to <a href="https://www.fxstreet-id.com/news/ihsg-tutup-oktober-di-5057-anjlok-16-7-dalam-sebulan-di-tengah-tekanan-msci-202610301110">5,057</a> in the same period, so ADMR did only about 4 percentage points worse than the market (the index does not include dividends). BUMI, which increased its sales the most, fell even more than ADMR. The gap between ADMR and AADI is real, but the river explains only part of it at best. The two companies also sell different products: ADMR sells coking coal and now aluminium, while AADI sells thermal coal. And some of ADMR’s coal was <a href="https://www.brights.id/en/research-and-news/research-report/alamtri-resources-indonesia-adroij-rp2600-buy-tp-rp3300-coal-laggard-with-intact-price-tailwind">delayed rather than lost</a>.</p>
+
+<p>So there are three separate steps here, and each needs its own evidence. The radar measures the <strong>river</strong>. Port levels and sales figures show the effect on the <strong>company</strong>. The <strong>share price</strong> is one more step away, and that is where the link is weakest.</p>
 
 <h2 id="from-satellite-image-to-trading-decision">From Satellite Image to Trading Decision</h2>
 
-<p>A radar image of a river on its own is not very useful to someone deciding on a trade. What makes it useful is the feature extracted from it and how to put it on a cotext: here, a single number for how much water there is compared with normal, updated on every satellite pass. A number like that can be placed next to sales and share prices, and it can help with a decision in a few ways:</p>
+<p>A radar image of a river on its own is not very useful to someone deciding on a trade. What makes it useful is the feature extracted from it, and the context we put it in. Here, it is a single number for how much water there is compared with normal, updated on every satellite pass. A number like that can be placed next to sales and share prices, and it can help with a decision in a few ways:</p>
 
 <ul>
   <li>
-    <p><strong>It separates companies that look the same on paper.</strong> ADMR and AADI both ship on the Barito, but only one of them loads where the river shrank. If you want exposure to coal during El Niño, that difference matters.</p>
+    <p><strong>It separates companies that look the same on paper.</strong> If you want exposure to coal during El Niño, it matters which part of the river a company loads from.</p>
   </li>
   <li>
     <p><strong>It checks an assumption against what is really happening.</strong> “El Niño means low rivers” sounds reasonable, but in 2023 the Barito barely dropped. I also tested a simple rule on nine coal miners, avoiding the upper-river ones in every El Niño year, and it failed in 2015, 2019 and 2023. The forecast tells you what to watch. The satellite tells you whether it is happening.</p>
@@ -209,7 +289,7 @@
   </li>
 </ul>
 
-<p>It does not tell you when to buy or sell. In normal quarters, the water level did not help to predict ADMR’s sales at all, because once the river is deep enough for a barge, more water does not move more coal. It was not faster than the news here either, so its value was in measuring, place by place, what the news could only describe. It is best read together with coal prices, valuation, and company news. This is also only one drought on one river, with a signal rule I settled on after seeing the data, and radar sees how wide a river is, not how deep.</p>
+<p>It does not tell you when to buy or sell. In normal quarters, the water level did not help to predict ADMR’s sales at all, because once the river is deep enough for a barge, more water does not move more coal. It was not faster than the news here either, so its value was in measuring, place by place, what the news could only describe. It is best read together with coal prices, valuation, and company news. This is also only one drought on one river, with an alarm rule I settled on after seeing the data.</p>
 
 <h2 id="one-feature-out-of-many">One Feature Out of Many</h2>
 
@@ -254,7 +334,392 @@
 
 <p>Each of these is useful alone, but they say much more together. If the river is low while the mine keeps digging and the stockpile grows, the coal is probably <em>delayed</em>, and sales may recover later. If the river is low and digging has stopped too, those sales may be <em>lost</em>. For the value of a company, that is a big difference, and no single feature can show it.</p>
 
-<p>In practice, each feature becomes one more column in a table, with one row per company and date, next to the data a trading model already uses, such as prices, sales, and weather forecasts. The model can then learn which combinations matter, and use them to adjust the expected sales or the size of a position. Two rules are important here. A feature should only be used from the date it was really available, and it should only stay if it improves the model on data the model has not seen. More features do not automatically make a better model, especially when there are only a few droughts to learn from.</p>]]></content><author><name></name></author><category term="OSINT" /><category term="el-nino" /><category term="coal-mining" /><category term="sentinel-1" /><category term="river-monitoring" /><category term="commodities" /><category term="indonesia" /><summary type="html"><![CDATA[How satellite imagery can inform trading decisions: Sentinel-1 radar shows which of two Indonesian coal miners was exposed when a river dried in the 2026 El Niño.]]></summary></entry><entry><title type="html">Estimating Whoosh Train Speed from a Single Sentinel-2 Image</title><link href="https://nasirlukman.github.io/blog/2026/whoosh-train-speed/" rel="alternate" type="text/html" title="Estimating Whoosh Train Speed from a Single Sentinel-2 Image" /><published>2026-11-28T20:00:00+00:00</published><updated>2026-11-28T20:00:00+00:00</updated><id>https://nasirlukman.github.io/blog/2026/whoosh-train-speed</id><content type="html" xml:base="https://nasirlukman.github.io/blog/2026/whoosh-train-speed/"><![CDATA[<p>A few weeks ago I stumbled upon a LinkedIn post that tried to capture the motion of a spinning wind turbine from a single Sentinel-2 image. The trick is that Sentinel-2 does not record all of its bands at exactly the same moment, so anything that moves ends up in a slightly different place in each band. That got me curious to find out what else moves fast enough, and is big enough, for its movement to show up in a single Sentinel-2 image. In this post I try it on Indonesia’s Whoosh high-speed train, the train I often take to visit my hometown in Bandung.</p>
+<p>In practice, each feature becomes one more column in a table, with one row per company and date, next to the data a trading model already uses, such as prices, sales, and weather forecasts. The model can then learn which combinations matter, and use them to adjust the expected sales or the size of a position. Two rules are important here. A feature should only be used from the date it was really available, and it should only stay if it improves the model on data the model has not seen. More features do not automatically make a better model, especially when there are only a few droughts to learn from. And a model that forecasts sales well is still not a trading strategy. For that, the forecast has to be better than what the market already expects, and still pay off after costs and risk.</p>
+
+<h2 id="so-can-satellites-help">So, Can Satellites Help?</h2>
+
+<p>For the Barito in 2026, I think they can, mostly in the first part of the decision: understanding the company. We started with a reasonable expectation: a dry year should be good for coal miners. That expectation depends on something easy to overlook, a river that barges can still use. The radar helped to check it, and the answer was different for two companies on the same river. It was useful for asking how much coal each company could sell. It was much less useful for guessing what the shares would do.</p>
+
+<p>This is also what I would take from this post to other companies and other places. Before looking for satellite data, I would ask three questions:</p>
+
+<ol>
+  <li>
+    <p><strong>What physical step does this company depend on?</strong> For ADMR, it is the upper Barito. For another company, it could be a port, a reservoir, a road, or a harvest.</p>
+  </li>
+  <li>
+    <p><strong>Can that step be measured from space, often enough to matter?</strong> A river that changes over weeks suits a satellite that passes every 12 days. A port that closes for two days does not.</p>
+  </li>
+  <li>
+    <p><strong>Does the measurement add something we did not already know?</strong> This is the hardest one. Here, the river added nothing in normal quarters, and the news was faster in the dry one. What it added was a number for each location, measured the same way since 2017.</p>
+  </li>
+</ol>
+
+<h2 id="a-feature-that-passes-all-three-is-worth-testing-in-a-model-together-with-the-others-in-the-table-above-the-next-step-for-this-one-would-be-more-rivers-and-more-dry-seasons-because-one-drought-is-enough-to-show-the-idea-but-not-enough-to-trade-on">A feature that passes all three is worth testing in a model, together with the others in the table above. The next step for this one would be more rivers and more dry seasons, because one drought is enough to show the idea, but not enough to trade on.</h2>
+<p>layout: post
+title: “Can Satellites Help Inform Trading Decisions?”
+date: 2026-12-01 20:00:00
+description: “How satellite imagery can inform trading decisions: Sentinel-1 radar shows which of two Indonesian coal miners was exposed when a river dried in the 2026 El Niño.”
+tags: [el-nino, coal-mining, sentinel-1, river-monitoring, commodities, indonesia]
+categories: [“OSINT”]
+og_image: /assets/img/og/post_21_river_map.jpg
+—</p>
+
+<p>El Niño is best known in Indonesia for drought and <a href="https://nasirlukman.github.io/blog/2026/peat-repeated-fire/">fires</a>. For open-pit coal mines, though, it is expected to increase production. Rain makes haul roads slippery, fills pits with water, and stops work. Fewer rainy days mean more effective working hours, so more coal can be dug.</p>
+
+<p>But it is not that simple. In Kalimantan, a lot of coal is transported by river, and the same dry season that helps the mine also lowers the water. If the river becomes too shallow for loaded barges, the coal is stuck, no matter how much of it has been dug up.</p>
+
+<p>This is what happened on parts of the Barito River in 2026. Two listed coal companies ship on this river, but they load their barges at very different points along it. For anyone deciding whether to buy, hold, or avoid their shares, it would help to know which of the two is really affected.</p>
+
+<p>In this post, I use Sentinel-1 radar to see where the river shrank, compare that with each company’s sales and share price, and look at how far a measurement like this can inform a trading decision.</p>
+
+<p><em>This is a simple illustration of how a feature extracted from satellite imagery can relate to the market. It is not investment advice.</em></p>
+
+<h2 id="same-river-different-place-1">Same River, Different Place</h2>
+
+<p>This is where the two companies load their coal:</p>
+
+<ul>
+  <li>
+    <p><strong>Alamtri Minerals Indonesia (ADMR)</strong>, formerly Adaro Minerals, loads far upstream at Tuhup Port. Coal from its Lampunut mine goes <a href="https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202404/8dcb9baea4_33ab03d5aa.pdf">76 km by road</a> to the port, then down the Barito on small barges. It is <a href="https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202311/f4df5f9529_486d52412a.pdf">moved to larger barges</a> much further downstream, at places such as Teluk Timbau and North Kelanis.</p>
+  </li>
+  <li>
+    <p><strong>Adaro Andalan Indonesia (AADI)</strong> loads far downstream, at its own <a href="https://adaroindonesia.com/app/webroot/upload/files/Laporan%20Tahunan/AADI%20Annual%20Report%202025.pdf">Kelanis coal terminal</a>, on the <a href="https://www.rikopedia.com/2026/09/logistik-batubara-macet-sungai-barito.html">tidal lower Barito</a>.</p>
+  </li>
+</ul>
+
+<p>In a spreadsheet, both would say “transport: Barito River”. On a map, they are in very different places.</p>
+
+<h2 id="what-the-radar-saw-1">What the Radar Saw</h2>
+
+<p>I used Sentinel-1 radar, which sees through clouds and through the haze of El Niño fires. Calm water looks dark to the radar, while exposed sand and mud look brighter. For every pass since 2017, I measured the water area inside the river corridor and compared it with the same time of year in earlier years.</p>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_21_river_map-480.webp 480w,/assets/img/post_21_river_map-800.webp 800w,/assets/img/post_21_river_map-1400.webp 1400w," sizes="95vw" type="image/webp" />
+      
+    
+    <img src="/assets/img/post_21_river_map.webp" class="img-fluid rounded" width="100%" height="auto" alt="Map of south-east Borneo with the Barito and Mahakam rivers. Water area in August to October 2026 against normal: upper Barito near Tuhup minus 21 percent, middle Barito at Buntok minus 14 percent, lower Barito at Kelanis no change, Mahakam at Muara Pahu minus 10 percent." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 1. Water area in August to October 2026 against the median of the same months in 2017 to 2025.
+</div>
+
+<p>From August to October, the Barito had <strong>21%</strong> less water area than usual near Tuhup and <strong>14%</strong> less at Buntok, halfway down. Both were the lowest in the ten years of data. At Kelanis, the water area stayed at its <strong>normal</strong> level. The river shrank most along the route that one company depends on, and not where the other one loads.</p>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+    
+    <img src="/assets/img/post_21_river_animation.webp" class="img-fluid rounded" width="100%" height="auto" alt="Animation of monthly Sentinel-1 radar images of the upper, middle, and lower Barito from May to November 2026. From July to October, orange patches of lost water appear along the river at Tuhup and Buntok, while the river at Kelanis stays almost unchanged." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 2. Monthly radar images of the upper, middle, and lower Barito, May to November 2026. Each image is about 10 km wide. Orange marks the parts of the river that were water in April to June but not in that month.
+</div>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_21_buntok_water-480.webp 480w,/assets/img/post_21_buntok_water-800.webp 800w,/assets/img/post_21_buntok_water-1400.webp 1400w," sizes="95vw" type="image/webp" />
+      
+    
+    <img src="/assets/img/post_21_buntok_water.webp" class="img-fluid rounded" width="100%" height="auto" alt="Line chart of water area at Buntok in 2026 against the usual range from 2017 to 2025. The 2026 line stays near 740 hectares until late June, then falls to about 600 hectares by mid-August and stays there until October. A line marks the third unusually low pass in a row, on 17 August." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 3. Water area of the Barito around Buntok on each Sentinel-1 pass. Gray: 10th to 90th percentile and median for the same time of year, 2017 to 2025.
+</div>
+
+<p>At Buntok, which ADMR’s barges have to pass, the water area dropped quickly in July and August. By <strong>17 August</strong>, it had been unusually low (below the 10th percentile for the time of year) on three passes in a row, which I treat as an alarm. It stayed low until October.</p>
+
+<p>Water area is not the same as depth, though, and depth is what a loaded barge needs. A river can become narrower and still keep a deep channel, or keep its width and become too shallow. So 21% less water area does not mean 21% less coal. The radar shows that the river was under stress, and where. Whether barges could still pass has to come from other evidence:</p>
+
+<ul>
+  <li>
+    <p><strong>Upstream</strong>, the reports agree with the radar. The water level at Tuhup Port was <a href="https://investasi.kontan.co.id/news/sungai-barito-surut-pengiriman-batubara-alamtri-minerals-admr-diproyeksi-turun-40">about 14 m</a>, while 19 to 23 m is ideal. At Muara Teweh, it was <a href="https://news.detik.com/berita/d-8629322/sungai-barito-kering-bak-gurun-pasir-transportasi-sungai-hampir-lumpuh">only 0.6 m</a>, where 5 to 11.5 m is normal. Some producers <a href="https://www.argusmedia.com/en/news-and-insights/latest-market-news/2869712-barito-river-bottleneck-hits-indonesian-coal-flows">declared force majeure</a>.</p>
+  </li>
+  <li>
+    <p><strong>Downstream</strong>, the evidence is mixed. Kelanis was <a href="https://www.rikopedia.com/2026/09/logistik-batubara-macet-sungai-barito.html">reported as still navigable</a> in September, but <a href="https://www.bigmint.co/insights/detail/indonesia-may-deny-2027-production-quotas-to-coal-miners-missing-domestic-supply-targets-792397">another report</a> put the depth of the middle and lower Barito at only 3 to 4 m. The water area at Kelanis would not show that.</p>
+  </li>
+</ul>
+
+<details>
+  <summary><strong>How I measured the water area</strong></summary>
+  <ul>
+    <li><strong>Data:</strong> Sentinel-1 GRD images (IW mode, VV polarization) from Google Earth Engine, January 2017 to November 2026. I used one orbit track per site, so the viewing angle is always the same. In 2026, there was one image every 12 days.</li>
+    <li><strong>Area:</strong> a box of about 10 by 10 km at each site. Inside it, I only looked at the usual river plus 100 m on each side, where the usual river is water in more than 50% of the observations in the JRC Global Surface Water map. This leaves out most seasonal wetland, but it still includes small tributaries and oxbow lakes inside the box.</li>
+    <li><strong>Water:</strong> each image is smoothed with a 30 m median filter, and pixels below &minus;16 dB are counted as water. The threshold is the same for all sites and dates. Wind on the water can make it look brighter, so single images can be wrong.</li>
+    <li><strong>Percent change:</strong> the median of all images from August to October 2026 (seven per site), compared with the same median for each year from 2017 to 2025. Normal is the middle value of those nine years. Averaging in other reasonable ways changes the results by about 2 percentage points at most.</li>
+    <li><strong>Alarm:</strong> each image is compared with all images from earlier years taken within 30 days of the same date. Three in a row below the 10th percentile is an alarm.</li>
+  </ul>
+</details>
+
+<h2 id="what-happened-to-the-coal-1">What Happened to the Coal</h2>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_21_q3_volumes-480.webp 480w,/assets/img/post_21_q3_volumes-800.webp 800w,/assets/img/post_21_q3_volumes-1400.webp 1400w," sizes="95vw" type="image/webp" />
+      
+    
+    <img src="/assets/img/post_21_q3_volumes.webp" class="img-fluid rounded" width="100%" height="auto" alt="Bar chart of coal sales in the third quarter of 2026 against the average quarter of the first half. ADMR on the upper Barito fell 53%. ITMG rose 4%, PTBA 5%, AADI 7% and BUMI 12%." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 4. Coal sales in Q3 2026 against the average quarter of the first half of 2026, from reported volumes.
+</div>
+
+<p>ADMR sold <a href="https://www.mediakompeten.co.id/admr-laba-bisnis-aluminium">0.73 million tonnes</a> in the third quarter, less than half of its usual amount. AADI, on the same river, sold 7% <em>more</em>. As late as 10 September, one broker still <a href="https://investasi.kontan.co.id/news/sungai-barito-surut-pengiriman-batubara-alamtri-minerals-admr-diproyeksi-turun-40">expected</a> about 1 million tonnes from ADMR.</p>
+
+<p>The other companies in Figure 4 help to put this in context, because each of them moves its coal differently:</p>
+
+<ul>
+  <li>
+    <p><strong>Indo Tambangraya Megah (ITMG)</strong> was partly exposed. Two of its mines ship on the Mahakam, where it <a href="https://www.rctiplus.com/news/detail/ekonomi/5469259/indo-tambangraya--itmg--akui-biaya-pengiriman-batu-bara-naik-40-persen-imbas-sungai-mahakam-surut">cut barge loads by about half</a>. Its Indominco mine is close to the sea and was not affected, and total sales still rose 4%.</p>
+  </li>
+  <li>
+    <p><strong>Bukit Asam (PTBA)</strong> sends coal <a href="https://ekonomi.bisnis.com/read/20260506/44/1971905/fondasi-tangguh-emas-hitam-menuju-swasembada-energi">by train</a> from its mines in South Sumatra to the port. Its sales rose 5%.</p>
+  </li>
+  <li>
+    <p><strong>Bumi Resources (BUMI)</strong> has its largest mine near the coast, with a <a href="https://www.kpc.co.id/?p=3782">13 km conveyor</a> to its own terminal. Its sales rose 12%, the most of the five.</p>
+  </li>
+</ul>
+
+<p>This fits the expectation we started with. In a dry year, the miners that could still get their coal out sold a bit more than before, and the one that depended on the upper river sold much less. Five companies in one quarter cannot prove that the weather was the reason, since sales also depend on orders, quotas, and prices. But ADMR is clearly the exception, and its route is what sets it apart.</p>
+
+<h2 id="what-happened-to-the-shares-1">What Happened to the Shares</h2>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_21_pair-480.webp 480w,/assets/img/post_21_pair-800.webp 800w,/assets/img/post_21_pair-1400.webp 1400w," sizes="95vw" type="image/webp" />
+      
+    
+    <img src="/assets/img/post_21_pair.webp" class="img-fluid rounded" width="100%" height="auto" alt="Line chart of ADMR and AADI share prices from July to October 2026, set to 100 on 20 August. The two move together until late August. By 30 October, ADMR is down 26 percent and AADI is up 16 percent. A line marks the river alarm at Buntok on 17 August." onerror="this.onerror=null; $('.responsive-img-srcset').remove();" />
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 5. ADMR and AADI share prices around the river alarm at Buntok. Daily closing prices from Yahoo Finance, adjusted for dividends and stock splits.
+</div>
+
+<p>The two stocks moved closely together until late August. Counting from 20 August, three days after the river alarm at Buntok, ADMR was <strong>down 26%</strong> by the end of October, and AADI was <strong>up 16%</strong>.</p>
+
+<p>It is tempting to stop here, but the comparison changes when we add the rest of the market:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>Coal sales, Q3 against H1 average</th>
+      <th>Share price, 20 August to 30 October</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ADMR</td>
+      <td>−53%</td>
+      <td>−26%</td>
+    </tr>
+    <tr>
+      <td>ITMG</td>
+      <td>+4%</td>
+      <td>−2%</td>
+    </tr>
+    <tr>
+      <td>PTBA</td>
+      <td>+5%</td>
+      <td>+35%</td>
+    </tr>
+    <tr>
+      <td>AADI</td>
+      <td>+7%</td>
+      <td>+16%</td>
+    </tr>
+    <tr>
+      <td>BUMI</td>
+      <td>+12%</td>
+      <td>−37%</td>
+    </tr>
+    <tr>
+      <td>Jakarta index (IHSG)</td>
+      <td> </td>
+      <td>−22%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The Jakarta index fell from <a href="https://databoks.katadata.co.id/pasar/statistik/6a86cbe3d5cfd/ihsg-menguat-tembus-level-6500-kamis-20-agustus-2026">6,502</a> to <a href="https://www.fxstreet-id.com/news/ihsg-tutup-oktober-di-5057-anjlok-16-7-dalam-sebulan-di-tengah-tekanan-msci-202610301110">5,057</a> in the same period, so ADMR did only about 4 percentage points worse than the market (the index does not include dividends). BUMI, which increased its sales the most, fell even more than ADMR. The gap between ADMR and AADI is real, but the river explains only part of it at best. The two companies also sell different products: ADMR sells coking coal and now aluminium, while AADI sells thermal coal. And some of ADMR’s coal was <a href="https://www.brights.id/en/research-and-news/research-report/alamtri-resources-indonesia-adroij-rp2600-buy-tp-rp3300-coal-laggard-with-intact-price-tailwind">delayed rather than lost</a>.</p>
+
+<p>So there are three separate steps here, and each needs its own evidence. The radar measures the <strong>river</strong>. Port levels and sales figures show the effect on the <strong>company</strong>. The <strong>share price</strong> is one more step away, and that is where the link is weakest.</p>
+
+<h2 id="from-satellite-image-to-trading-decision-1">From Satellite Image to Trading Decision</h2>
+
+<p>A radar image of a river on its own is not very useful to someone deciding on a trade. What makes it useful is the feature extracted from it, and the context we put it in. Here, it is a single number for how much water there is compared with normal, updated on every satellite pass. A number like that can be placed next to sales and share prices, and it can help with a decision in a few ways:</p>
+
+<ul>
+  <li>
+    <p><strong>It separates companies that look the same on paper.</strong> If you want exposure to coal during El Niño, it matters which part of the river a company loads from.</p>
+  </li>
+  <li>
+    <p><strong>It checks an assumption against what is really happening.</strong> “El Niño means low rivers” sounds reasonable, but in 2023 the Barito barely dropped. I also tested a simple rule on nine coal miners, avoiding the upper-river ones in every El Niño year, and it failed in 2015, 2019 and 2023. The forecast tells you what to watch. The satellite tells you whether it is happening.</p>
+  </li>
+  <li>
+    <p><strong>It lets you update your expectations before the company reports.</strong> A company reports its sales after the quarter ends. The river was already unusually low in the middle of it. That is a reason to lower the sales you expect from the upstream company, to hold a smaller position, or at least to ask how the coal is getting out.</p>
+  </li>
+</ul>
+
+<p>It does not tell you when to buy or sell. In normal quarters, the water level did not help to predict ADMR’s sales at all, because once the river is deep enough for a barge, more water does not move more coal. It was not faster than the news here either, so its value was in measuring, place by place, what the news could only describe. It is best read together with coal prices, valuation, and company news. This is also only one drought on one river, with an alarm rule I settled on after seeing the data.</p>
+
+<h2 id="one-feature-out-of-many-1">One Feature Out of Many</h2>
+
+<p>River water area is only one feature, from one satellite. The same places are imaged again and again, all year, by several free satellites, and each image holds much more than a river. Few other data sources show so many parts of a business so regularly, without waiting for anyone to report them. For the same coal companies, we could also extract:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>What it tells you</th>
+      <th>Possible source</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Rainfall upstream</td>
+      <td>Is the river likely to drop soon?</td>
+      <td>Satellite rainfall (CHIRPS)</td>
+    </tr>
+    <tr>
+      <td>Mining activity</td>
+      <td>Is the mine still digging?</td>
+      <td><a href="https://nasirlukman.github.io/blog/2026/mine-monitoring/">Radar coherence</a> (Sentinel-1)</td>
+    </tr>
+    <tr>
+      <td>Stockpile area at the jetty</td>
+      <td>Is coal piling up instead of leaving?</td>
+      <td>Sentinel-2, or higher-resolution images</td>
+    </tr>
+    <tr>
+      <td>Number of barges</td>
+      <td>Is coal actually moving?</td>
+      <td><a href="https://nasirlukman.github.io/blog/2025/mining-vessel/">Vessel detection</a> (Sentinel-1)</td>
+    </tr>
+    <tr>
+      <td><strong>River water area</strong></td>
+      <td><strong>Can loaded barges pass?</strong></td>
+      <td><strong>Sentinel-1 (this post)</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Each of these is useful alone, but they say much more together. If the river is low while the mine keeps digging and the stockpile grows, the coal is probably <em>delayed</em>, and sales may recover later. If the river is low and digging has stopped too, those sales may be <em>lost</em>. For the value of a company, that is a big difference, and no single feature can show it.</p>
+
+<p>In practice, each feature becomes one more column in a table, with one row per company and date, next to the data a trading model already uses, such as prices, sales, and weather forecasts. The model can then learn which combinations matter, and use them to adjust the expected sales or the size of a position. Two rules are important here. A feature should only be used from the date it was really available, and it should only stay if it improves the model on data the model has not seen. More features do not automatically make a better model, especially when there are only a few droughts to learn from. And a model that forecasts sales well is still not a trading strategy. For that, the forecast has to be better than what the market already expects, and still pay off after costs and risk.</p>
+
+<h2 id="closing-remarks">Closing Remarks?</h2>
+
+<p>We started with a reasonable expectation: a dry year should be good for coal miners. That expectation depends on something easy to overlook, a river that barges can still use. The radar helped to check it, and the answer was different for two companies on the same river. It was useful for asking how much coal each company could sell. It was much less useful for guessing what the shares would do.</p>
+
+<p>This is also what I would take from this post to other companies and other places. Before looking for satellite data, I would ask three questions:</p>
+
+<ol>
+  <li>
+    <p><strong>What physical step does this company depend on?</strong> For ADMR, it is the upper Barito. For another company, it could be a port, a reservoir, a road, or a harvest.</p>
+  </li>
+  <li>
+    <p><strong>Can that step be measured from space, often enough to matter?</strong> A river that changes over weeks suits a satellite that passes every 12 days. A port that closes for two days does not.</p>
+  </li>
+  <li>
+    <p><strong>Does the measurement add something we did not already know?</strong> This is the hardest one. Here, the river added nothing in normal quarters, and the news was faster in the dry one. What it added was a number for each location, measured the same way since 2017.</p>
+  </li>
+</ol>
+
+<p>A feature that passes all three is worth testing in a model, together with the others in the table above. The next step for this one would be more rivers and more dry seasons, because one drought is enough to show the idea, but not enough to trade on.</p>]]></content><author><name></name></author><category term="OSINT" /><category term="el-nino" /><category term="coal-mining" /><category term="sentinel-1" /><category term="river-monitoring" /><category term="commodities" /><category term="indonesia" /><summary type="html"><![CDATA[How satellite imagery can inform trading decisions: Sentinel-1 radar shows which of two Indonesian coal miners was exposed when a river dried in the 2026 El Niño.]]></summary></entry><entry><title type="html">Estimating Whoosh Train Speed from a Single Sentinel-2 Image</title><link href="https://nasirlukman.github.io/blog/2026/whoosh-train-speed/" rel="alternate" type="text/html" title="Estimating Whoosh Train Speed from a Single Sentinel-2 Image" /><published>2026-11-28T20:00:00+00:00</published><updated>2026-11-28T20:00:00+00:00</updated><id>https://nasirlukman.github.io/blog/2026/whoosh-train-speed</id><content type="html" xml:base="https://nasirlukman.github.io/blog/2026/whoosh-train-speed/"><![CDATA[<p>A few weeks ago I stumbled upon a LinkedIn post that tried to capture the motion of a spinning wind turbine from a single Sentinel-2 image. The trick is that Sentinel-2 does not record all of its bands at exactly the same moment, so anything that moves ends up in a slightly different place in each band. That got me curious to find out what else moves fast enough, and is big enough, for its movement to show up in a single Sentinel-2 image. In this post I try it on Indonesia’s Whoosh high-speed train, the train I often take to visit my hometown in Bandung.</p>
 
 <h2 id="sentinel-2-does-not-take-all-its-bands-at-once">Sentinel-2 Does Not Take All Its Bands at Once</h2>
 
