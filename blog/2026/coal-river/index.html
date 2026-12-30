@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <!-- Metadata, OpenGraph and Schema.org -->
+
+  <!-- Website verification -->
+  
+    <meta name="google-site-verification" content="J8gUbUrDIfrV6xc8qbQht7JP22-dk7AGlCz8WwAUzYU">
+  
+  
+  <!--
+    Avoid warning on Google Chrome Error with Permissions-Policy header:
+    Origin trial controlled feature not enabled: 'interest-cohort'.
+    see https://stackoverflow.com/a/75119417
+  -->
+  <meta http-equiv="Permissions-Policy" content="interest-cohort=()">
+
+
+<!-- Standard metadata -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>
+  
+  
+    
+      Can Satellites Help Inform Trading Decisions? | Earth.etc
+    
+  
+</title>
+<meta name="author" content="Muhamad Nasir Lukman">
+
+
+
+
+
+
+
+
+<meta name="description" content="How satellite imagery can inform trading decisions: Sentinel-1 radar shows which of two Indonesian coal miners was exposed when a river dried in the 2026 El Niño.">
+
+  <meta name="keywords" content="remote sensing, gis, geospatial data science, machine learning, hyperspectral imaging, spectral geology, radar, insar, mining monitoring, deforestation, earth observation, satellite">
+
+
+
+
+
+
+  <!-- OpenGraph -->
+  <meta property="og:site_name" content="Earth.etc">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Can Satellites Help Inform Trading Decisions?">
+  <meta property="og:url" content="https://nasirlukman.github.io/blog/2026/coal-river/">
+  <meta property="og:description" content="How satellite imagery can inform trading decisions: Sentinel-1 radar shows which of two Indonesian coal miners was exposed when a river dried in the 2026 El Niño.">
+  
+    <meta property="og:image" content="https://nasirlukman.github.io/assets/img/og/profile_picture.jpg">
+    <meta property="og:image:alt" content="Can Satellites Help Inform Trading Decisions?">
+  
+  <meta property="og:locale" content="en_US">
+  
+    <meta property="article:published_time" content="2026-12-01T20:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-01T20:00:00+00:00">
+    <meta property="article:author" content="Muhamad Nasir Lukman">
+    
+      <meta property="article:tag" content="el-nino">
+    
+      <meta property="article:tag" content="coal-mining">
+    
+      <meta property="article:tag" content="sentinel-1">
+    
+      <meta property="article:tag" content="river-monitoring">
+    
+      <meta property="article:tag" content="commodities">
+    
+      <meta property="article:tag" content="indonesia">
+    
+  
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Can Satellites Help Inform Trading Decisions?">
+  <meta name="twitter:description" content="How satellite imagery can inform trading decisions: Sentinel-1 radar shows which of two Indonesian coal miners was exposed when a river dried in the 2026 El Niño.">
+  
+    <meta name="twitter:image" content="https://nasirlukman.github.io/assets/img/og/profile_picture.jpg">
+  
+  
+
+
+
+  <!-- Schema.org -->
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script type="application/ld+json">
+    
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Can Satellites Help Inform Trading Decisions?",
+      "description": "How satellite imagery can inform trading decisions: Sentinel-1 radar shows which of two Indonesian coal miners was exposed when a river dried in the 2026 El Niño.",
+      "url": "https://nasirlukman.github.io/blog/2026/coal-river/",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://nasirlukman.github.io/blog/2026/coal-river/" },
+      "datePublished": "2026-12-01T20:00:00+00:00",
+      "dateModified": "2026-12-01T20:00:00+00:00",
+      "inLanguage": "en",
+      "image": "https://nasirlukman.github.io/assets/img/og/profile_picture.jpg",
+      "keywords": "el-nino, coal-mining, sentinel-1, river-monitoring, commodities, indonesia",
+      "author": 
+    {
+      "@type": "Person",
+      "name": "Muhamad Nasir Lukman",
+      "url": "https://nasirlukman.github.io/",
+      "jobTitle": "Geospatial Data Scientist & Remote Sensing Analyst",
+      "sameAs": ["https://github.com/nasirlukman","https://www.linkedin.com/in/nasirlukman"]
+    }
+  ,
+      "publisher": 
+    {
+      "@type": "Person",
+      "name": "Muhamad Nasir Lukman",
+      "url": "https://nasirlukman.github.io/",
+      "jobTitle": "Geospatial Data Scientist & Remote Sensing Analyst",
+      "sameAs": ["https://github.com/nasirlukman","https://www.linkedin.com/in/nasirlukman"]
+    }
+  
+    }
+    
+  </script>
+
+
+
+<!-- Preconnect to the CDNs used below -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Bootstrap & MDB styles -->
+<link rel="stylesheet" href="/assets/css/bootstrap.min.css?a4b3f509e79c54a512b890d73235ef04">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous">
+
+<!-- Fonts -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700&amp;display=swap">
+
+<!-- Code syntax highlighting -->
+<link rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?591dab5a4e56573bf4ef7fd332894c99">
+
+<!-- Favicon -->
+
+  <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%8C%8F&lt;/text&gt;&lt;/svg&gt;">
+
+
+<!-- Site styles -->
+<link rel="stylesheet" href="/assets/css/main.css?d41d8cd98f00b204e9800998ecf8427e">
+<link rel="canonical" href="https://nasirlukman.github.io/blog/2026/coal-river/">
+<link type="application/atom+xml" rel="alternate" href="https://nasirlukman.github.io/feed.xml" title="Earth.etc">
+
+<!-- Interactive maps: add `map: true` to a page's front matter, then use ```geojson code blocks -->
+
+
+  </head>
+
+  <body class="fixed-top-nav ">
+    <header>
+  <!-- Nav Bar -->
+  <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation">
+    <div class="container">
+      
+        <a class="navbar-brand title font-weight-lighter" href="/">
+          Earth.etc
+        </a>
+      
+      <!-- Navbar Toggle -->
+      <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar top-bar"></span>
+        <span class="icon-bar middle-bar"></span>
+        <span class="icon-bar bottom-bar"></span>
+      </button>
+
+      <div class="collapse navbar-collapse text-right" id="navbarNav">
+        <ul class="navbar-nav ml-auto flex-nowrap">
+          
+
+          <!-- About -->
+          <li class="nav-item ">
+            <a class="nav-link" href="/">about
+              
+            </a>
+          </li>
+
+          <!-- Other pages -->
+          
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+              
+                <li class="nav-item ">
+                  
+                  <a class="nav-link" href="/post/">post
+                    
+                  </a>
+                </li>
+              
+            
+          
+          
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+    <!-- Scrolling Progress Bar -->
+    <progress id="progress" value="0">
+      <div class="progress-container">
+        <span class="progress-bar"></span>
+      </div>
+    </progress>
+  
+</header>
+
+
+    <div class="container mt-5" role="main">
+      
+
+
+
+
+
+
+
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title">Can Satellites Help Inform Trading Decisions?</h1>
+    <p class="post-meta">
+      <time datetime="2026-12-01T20:00:00+00:00">December 01, 2026</time>
+      
+      
+    </p>
+    <p class="post-tags">
+      
+        <a href="/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>
+      
+      
+          ·  
+        
+          
+            <a href="/blog/tag/el-nino"> <i class="fa-solid fa-hashtag fa-sm"></i> el-nino</a>
+             
+          
+        
+          
+            <a href="/blog/tag/coal-mining"> <i class="fa-solid fa-hashtag fa-sm"></i> coal-mining</a>
+             
+          
+        
+          
+            <a href="/blog/tag/sentinel-1"> <i class="fa-solid fa-hashtag fa-sm"></i> sentinel-1</a>
+             
+          
+        
+          
+            <a href="/blog/tag/river-monitoring"> <i class="fa-solid fa-hashtag fa-sm"></i> river-monitoring</a>
+             
+          
+        
+          
+            <a href="/blog/tag/commodities"> <i class="fa-solid fa-hashtag fa-sm"></i> commodities</a>
+             
+          
+        
+          
+            <a href="/blog/tag/indonesia"> <i class="fa-solid fa-hashtag fa-sm"></i> indonesia</a>
+             
+          
+        
+      
+
+      
+          ·  
+        
+          
+            <a href="/blog/category/osint">
+              <i class="fa-solid fa-tag fa-sm"></i> OSINT</a>
+             
+          
+        
+      
+    </p>
+  </header>
+
+  <article class="post-content">
+    <div id="markdown-content">
+      <p>El Niño is best known in Indonesia for drought and <a href="https://nasirlukman.github.io/blog/2026/peat-repeated-fire/">fires</a>. For open-pit coal mines, though, it should actually help. Rain makes haul roads slippery, fills pits with water, and stops work. Fewer rainy days mean more effective working hours, so we would expect coal production to go up.</p>
+
+<p>But it is not that simple. In Kalimantan, a lot of coal is transported by river, and the same dry season that helps the mine also lowers the water. If the river becomes too shallow for loaded barges, the coal is stuck, no matter how much of it has been dug up.</p>
+
+<p>This is what happened on parts of the Barito River in 2026. Two listed coal companies ship on this river, but they load their barges at very different points along it. For anyone deciding whether to buy, hold, or avoid their shares, it would help to know which of the two is really affected.</p>
+
+<p>In this post, I use Sentinel-1 radar to see where the river shrank, compare that with each company’s sales and share price, and look at how far a measurement like this can inform a trading decision.</p>
+
+<p><em>This is a simple ilustration of how extracted feature from satellite imagery can corelate with the market. This is not an investment advice.</em></p>
+
+<h2 id="same-river-different-place">Same River, Different Place</h2>
+
+<p>This is where the two companies load their coal:</p>
+
+<ul>
+  <li>
+    <p><strong>Alamtri Minerals Indonesia (ADMR)</strong>, formerly Adaro Minerals, loads far upstream at Tuhup Port. Coal from its Lampunut mine goes <a href="https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202404/8dcb9baea4_33ab03d5aa.pdf" rel="external nofollow noopener" target="_blank">76 km by road</a> to the port, then down the Barito on small barges. It is <a href="https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202311/f4df5f9529_486d52412a.pdf" rel="external nofollow noopener" target="_blank">moved to larger barges</a> much further downstream, at places such as Teluk Timbau and North Kelanis.</p>
+  </li>
+  <li>
+    <p><strong>Adaro Andalan Indonesia (AADI)</strong> loads far downstream, at its own <a href="https://adaroindonesia.com/app/webroot/upload/files/Laporan%20Tahunan/AADI%20Annual%20Report%202025.pdf" rel="external nofollow noopener" target="_blank">Kelanis coal terminal</a>, on the <a href="https://www.rikopedia.com/2026/09/logistik-batubara-macet-sungai-barito.html" rel="external nofollow noopener" target="_blank">tidal lower Barito</a>.</p>
+  </li>
+</ul>
+
+<p>In a spreadsheet, both would say “transport: Barito River”. On a map, they are in very different places.</p>
+
+<h2 id="what-the-radar-saw">What the Radar Saw</h2>
+
+<p>I used Sentinel-1 radar, which sees through clouds and through the haze of El Niño fires. Calm water looks dark to the radar, while exposed sand and mud look brighter. For every pass since 2017, I measured the water area inside the river corridor and compared it with the same time of year in earlier years.</p>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_21_river_map-480.webp 480w,/assets/img/post_21_river_map-800.webp 800w,/assets/img/post_21_river_map-1400.webp 1400w," sizes="95vw" type="image/webp"></source>
+      
+    
+    <img src="/assets/img/post_21_river_map.webp" class="img-fluid rounded" width="100%" height="auto" alt="Map of south-east Borneo with the Barito and Mahakam rivers. Water area in August to October 2026 against normal: upper Barito near Tuhup minus 21 percent, middle Barito at Buntok minus 14 percent, lower Barito at Kelanis no change, Mahakam at Muara Pahu minus 10 percent." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 1. Water area in August to October 2026 against the median of the same months in 2017 to 2025.
+</div>
+
+<p>From August to October, the Barito lost <strong>21%</strong> of its usual water area near Tuhup and <strong>14%</strong> at Buntok, halfway down. At Kelanis, it lost <strong>nothing</strong>. The river shrank exactly where one company loads its coal, and not where the other one does.</p>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+    
+    <img src="/assets/img/post_21_river_animation.webp" class="img-fluid rounded" width="100%" height="auto" alt="Animation of monthly Sentinel-1 radar images of the upper, middle, and lower Barito from May to November 2026. From July to October, orange patches of lost water appear along the river at Tuhup and Buntok, while the river at Kelanis stays almost unchanged." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 2. Monthly radar images of the upper, middle, and lower Barito, May to November 2026. Each image is about 10 km wide. Orange marks the parts of the river that were water in April to June but not in that month.
+</div>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_21_buntok_water-480.webp 480w,/assets/img/post_21_buntok_water-800.webp 800w,/assets/img/post_21_buntok_water-1400.webp 1400w," sizes="95vw" type="image/webp"></source>
+      
+    
+    <img src="/assets/img/post_21_buntok_water.webp" class="img-fluid rounded" width="100%" height="auto" alt="Line chart of water area at Buntok in 2026 against the usual range from 2017 to 2025. The 2026 line stays near 740 hectares until late June, then falls to about 600 hectares by mid-August and stays there until October. A line marks the third unusually low pass in a row, on 17 August." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 3. Water area of the Barito around Buntok on each Sentinel-1 pass. Gray: 10th to 90th percentile and median for the same time of year, 2017 to 2025.
+</div>
+
+<p>At Buntok, which ADMR’s barges have to pass, the water area dropped quickly in July and August. By <strong>17 August</strong>, it had been unusually low (below the 10th percentile for the time of year) on three passes in a row, which I treat as an alarm. It stayed low until October.</p>
+
+<p>This matches what people saw on the ground. On 21 August, <a href="https://news.detik.com/berita/d-8629322/sungai-barito-kering-bak-gurun-pasir-transportasi-sungai-hampir-lumpuh" rel="external nofollow noopener" target="_blank">the weather agency reported</a> wide sandbanks in the same regency, and a water level of only 0.6 m further upstream at Muara Teweh, where 5 to 11.5 m is normal. Coal was reportedly <a href="https://www.jakartamu.com/el-nino-mengeringkan-sungai-menghambat-batu-bara-menguji-ketahanan-energi-indonesia-30620" rel="external nofollow noopener" target="_blank">held up since July</a>, and some producers declared force majeure.</p>
+
+<h2 id="what-happened-to-the-coal">What Happened to the Coal</h2>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_21_q3_volumes-480.webp 480w,/assets/img/post_21_q3_volumes-800.webp 800w,/assets/img/post_21_q3_volumes-1400.webp 1400w," sizes="95vw" type="image/webp"></source>
+      
+    
+    <img src="/assets/img/post_21_q3_volumes.webp" class="img-fluid rounded" width="100%" height="auto" alt="Bar chart of coal sales in the third quarter of 2026 against the average quarter of the first half. ADMR on the upper Barito fell 53%. ITMG rose 4%, PTBA 5%, AADI 7% and BUMI 12%." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 4. Coal sales in Q3 2026 against the average quarter of the first half of 2026, from reported volumes.
+</div>
+
+<p>ADMR sold <a href="https://www.mediakompeten.co.id/admr-laba-bisnis-aluminium" rel="external nofollow noopener" target="_blank">0.73 million tonnes</a> in the third quarter, less than half of its usual amount. AADI, on the same river, sold 7% <em>more</em>. As late as 10 September, one broker still <a href="https://investasi.kontan.co.id/news/sungai-barito-surut-pengiriman-batubara-alamtri-minerals-admr-diproyeksi-turun-40" rel="external nofollow noopener" target="_blank">expected</a> about 1 million tonnes from ADMR.</p>
+
+<p>So the original El Niño idea was right after all, but only for the companies that could deliver.</p>
+
+<h2 id="what-happened-to-the-shares">What Happened to the Shares</h2>
+
+<div class="row mt-3">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+
+
+<figure>
+  <picture>
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <!-- Pre-generated responsive WebP versions (name-480/800/1400.webp) -->
+        <source class="responsive-img-srcset" srcset="/assets/img/post_21_pair-480.webp 480w,/assets/img/post_21_pair-800.webp 800w,/assets/img/post_21_pair-1400.webp 1400w," sizes="95vw" type="image/webp"></source>
+      
+    
+    <img src="/assets/img/post_21_pair.webp" class="img-fluid rounded" width="100%" height="auto" alt="Line chart of ADMR and AADI share prices from July to October 2026, set to 100 on 20 August. The two move together until late August. By 30 October, ADMR is down 26 percent and AADI is up 16 percent. A line marks the river alarm at Buntok on 17 August." onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    Figure 5. ADMR and AADI share prices around the river alarm at Buntok. Daily prices from Yahoo Finance, dividends included.
+</div>
+
+<p>The two stocks moved closely together until late August. Counting from 20 August, three days after the river alarm at Buntok, ADMR was <strong>down 26%</strong> by the end of October, and AADI was <strong>up 16%</strong>.</p>
+
+<p>I would not credit the river for all of that. The whole Jakarta market <a href="https://www.mediakompeten.co.id/ihsg-turun-30-oktober-2026" rel="external nofollow noopener" target="_blank">fell 16.7% in October</a>, and the two companies differ: ADMR sells coking coal and now aluminium, while AADI sells thermal coal. Some of ADMR’s coal was also <a href="https://www.brights.id/en/research-and-news/research-report/alamtri-resources-indonesia-adroij-rp2600-buy-tp-rp3300-coal-laggard-with-intact-price-tailwind" rel="external nofollow noopener" target="_blank">delayed rather than lost</a>. What the satellite measures is the river. The river limits how much coal gets out. The share price is one more step away.</p>
+
+<h2 id="from-satellite-image-to-trading-decision">From Satellite Image to Trading Decision</h2>
+
+<p>A radar image of a river on its own is not very useful to someone deciding on a trade. What makes it useful is the feature extracted from it and how to put it on a cotext: here, a single number for how much water there is compared with normal, updated on every satellite pass. A number like that can be placed next to sales and share prices, and it can help with a decision in a few ways:</p>
+
+<ul>
+  <li>
+    <p><strong>It separates companies that look the same on paper.</strong> ADMR and AADI both ship on the Barito, but only one of them loads where the river shrank. If you want exposure to coal during El Niño, that difference matters.</p>
+  </li>
+  <li>
+    <p><strong>It checks an assumption against what is really happening.</strong> “El Niño means low rivers” sounds reasonable, but in 2023 the Barito barely dropped. I also tested a simple rule on nine coal miners, avoiding the upper-river ones in every El Niño year, and it failed in 2015, 2019 and 2023. The forecast tells you what to watch. The satellite tells you whether it is happening.</p>
+  </li>
+  <li>
+    <p><strong>It lets you update your expectations before the company reports.</strong> A company reports its sales after the quarter ends. The river was already unusually low in the middle of it. That is a reason to lower the sales you expect from the upstream company, to hold a smaller position, or at least to ask how the coal is getting out.</p>
+  </li>
+</ul>
+
+<p>It does not tell you when to buy or sell. In normal quarters, the water level did not help to predict ADMR’s sales at all, because once the river is deep enough for a barge, more water does not move more coal. It was not faster than the news here either, so its value was in measuring, place by place, what the news could only describe. It is best read together with coal prices, valuation, and company news. This is also only one drought on one river, with a signal rule I settled on after seeing the data, and radar sees how wide a river is, not how deep.</p>
+
+<h2 id="one-feature-out-of-many">One Feature Out of Many</h2>
+
+<p>River water area is only one feature, from one satellite. The same places are imaged again and again, all year, by several free satellites, and each image holds much more than a river. Few other data sources show so many parts of a business so regularly, without waiting for anyone to report them. For the same coal companies, we could also extract:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>What it tells you</th>
+      <th>Possible source</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Rainfall upstream</td>
+      <td>Is the river likely to drop soon?</td>
+      <td>Satellite rainfall (CHIRPS)</td>
+    </tr>
+    <tr>
+      <td>Mining activity</td>
+      <td>Is the mine still digging?</td>
+      <td>
+<a href="https://nasirlukman.github.io/blog/2026/mine-monitoring/">Radar coherence</a> (Sentinel-1)</td>
+    </tr>
+    <tr>
+      <td>Stockpile area at the jetty</td>
+      <td>Is coal piling up instead of leaving?</td>
+      <td>Sentinel-2, or higher-resolution images</td>
+    </tr>
+    <tr>
+      <td>Number of barges</td>
+      <td>Is coal actually moving?</td>
+      <td>
+<a href="https://nasirlukman.github.io/blog/2025/mining-vessel/">Vessel detection</a> (Sentinel-1)</td>
+    </tr>
+    <tr>
+      <td><strong>River water area</strong></td>
+      <td><strong>Can loaded barges pass?</strong></td>
+      <td><strong>Sentinel-1 (this post)</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Each of these is useful alone, but they say much more together. If the river is low while the mine keeps digging and the stockpile grows, the coal is probably <em>delayed</em>, and sales may recover later. If the river is low and digging has stopped too, those sales may be <em>lost</em>. For the value of a company, that is a big difference, and no single feature can show it.</p>
+
+<p>In practice, each feature becomes one more column in a table, with one row per company and date, next to the data a trading model already uses, such as prices, sales, and weather forecasts. The model can then learn which combinations matter, and use them to adjust the expected sales or the size of a position. Two rules are important here. A feature should only be used from the date it was really available, and it should only stay if it improves the model on data the model has not seen. More features do not automatically make a better model, especially when there are only a few droughts to learn from.</p>
+
+
+    </div>
+  </article>
+
+  
+<aside class="author-box" aria-label="About the author">
+  <img class="author-box-photo" src="/assets/img/author_avatar.webp" alt="Muhamad Nasir Lukman" width="80" height="80" loading="lazy">
+  <div class="author-box-text">
+    <p class="author-box-name">
+      <a href="/">Muhamad Nasir Lukman</a>
+    </p>
+    <p class="author-box-bio">
+      Geospatial data scientist working on remote sensing for mining, environmental monitoring and law enforcement. Always happy to talk about Earth
+      observation work, collaborations and new opportunities.
+    </p>
+    <p class="author-box-links">
+      
+        <a href="mailto:muhamadnasirlukman@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
+      
+      
+        <a href="https://www.linkedin.com/in/nasirlukman" rel="external nofollow noopener" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+      
+    </p>
+  </div>
+</aside>
+
+
+  
+    
+      
+
+
+
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+
+
+  
+  <br>
+  <hr>
+  <br>
+  <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2>
+  <p class="mb-2">Here are some more articles you might like to read next:</p>
+  <ul>
+    
+      
+      
+      
+      <li class="my-2">
+        <a class="font-weight-bold" href="/blog/2025/mining-vessel/">Tracking Industrial and Artisanal Offshore Tin Mining Vessels with Sentinel-1</a>
+      </li>
+    
+      
+      
+      
+      <li class="my-2">
+        <a class="font-weight-bold" href="/blog/2026/mine-monitoring/">Watching an Open-Pit Mine From Space: Growth, Active Fronts, and Ground Movement</a>
+      </li>
+    
+      
+      
+      
+      <li class="my-2">
+        <a class="font-weight-bold" href="/blog/2026/whoosh-train-speed/">Estimating Whoosh Train Speed from a Single Sentinel-2 Image</a>
+      </li>
+    
+  </ul>
+
+
+    
+  
+
+</div>
+
+    </div>
+
+    
+  <footer class="fixed-bottom" role="contentinfo">
+    <div class="container mt-0">
+      © Copyright 2026
+      Muhamad
+      Nasir
+      Lukman. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>.
+
+      
+      
+        Last updated: December 30, 2026.
+      
+    </div>
+  </footer>
+
+
+
+    <!-- JavaScripts -->
+    <!-- jQuery -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+
+    <!-- Bootstrap scripts (navbar toggle, dropdowns) -->
+<script src="/assets/js/bootstrap.bundle.min.js"></script>
+
+    
+
+    
+  <!-- Click-to-zoom images -->
+  <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.0.8/dist/medium-zoom.min.js" integrity="sha256-7PhEpEWEW0XXQ0k6kQrPKwuoIomz8R8IYyuU1Qew4P8=" crossorigin="anonymous"></script>
+  <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script>
+
+
+<!-- Table styling and code copy buttons -->
+<script src="/assets/js/no_defer.js?8a6b3184710868e7969429edb2c4bca5"></script>
+<script defer src="/assets/js/copy_code.js?906085072389244b4db0c89c5b1dd28d" type="text/javascript"></script>
+
+    
+    
+    
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NY818B7N0G"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      window.dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-NY818B7N0G');
+  </script>
+
+
+
+    
+  <!-- Scrolling Progress Bar -->
+  <script type="text/javascript">
+    /*
+     * This JavaScript code has been adapted from the article
+     * https://css-tricks.com/reading-position-indicator/ authored by Pankaj Parashar,
+     * published on the website https://css-tricks.com on the 7th of May, 2014.
+     * Couple of changes were made to the original code to make it compatible
+     * with the `al-foio` theme.
+     */
+    const progressBar = $('#progress');
+    /*
+     * We set up the bar after all elements are done loading.
+     * In some cases, if the images in the page are larger than the intended
+     * size they'll have on the page, they'll be resized via CSS to accomodate
+     * the desired size. This mistake, however, breaks the computations as the
+     * scroll size is computed as soon as the elements finish loading.
+     * To account for this, a minimal delay was introduced before computing the
+     * values.
+     */
+    window.onload = function () {
+      setTimeout(progressBarSetup, 50);
+    };
+    /*
+     * We set up the bar according to the browser.
+     * If the browser supports the progress element we use that.
+     * Otherwise, we resize the bar thru CSS styling
+     */
+    function progressBarSetup() {
+      if ('max' in document.createElement('progress')) {
+        initializeProgressElement();
+        $(document).on('scroll', function () {
+          progressBar.attr({ value: getCurrentScrollPosition() });
+        });
+        $(window).on('resize', initializeProgressElement);
+      } else {
+        resizeProgressBar();
+        $(document).on('scroll', resizeProgressBar);
+        $(window).on('resize', resizeProgressBar);
+      }
+    }
+    /*
+     * The vertical scroll position is the same as the number of pixels that
+     * are hidden from view above the scrollable area. Thus, a value > 0 is
+     * how much the user has scrolled from the top
+     */
+    function getCurrentScrollPosition() {
+      return $(window).scrollTop();
+    }
+
+    function initializeProgressElement() {
+      let navbarHeight = $('#navbar').outerHeight(true);
+      $('body').css({ 'padding-top': navbarHeight });
+      $('progress-container').css({ 'padding-top': navbarHeight });
+      progressBar.css({ top: navbarHeight });
+      progressBar.attr({
+        max: getDistanceToScroll(),
+        value: getCurrentScrollPosition(),
+      });
+    }
+    /*
+     * The offset between the html document height and the browser viewport
+     * height will be greater than zero if vertical scroll is possible.
+     * This is the distance the user can scroll
+     */
+    function getDistanceToScroll() {
+      return $(document).height() - $(window).height();
+    }
+
+    function resizeProgressBar() {
+      progressBar.css({ width: getWidthPercentage() + '%' });
+    }
+    // The scroll ratio equals the percentage to resize the bar
+    function getWidthPercentage() {
+      return (getCurrentScrollPosition() / getDistanceToScroll()) * 100;
+    }
+  </script>
+
+
+  </body>
+</html>
